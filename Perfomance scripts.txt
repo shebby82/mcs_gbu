@@ -1,0 +1,99 @@
+Kill session
+--------------
+select   'alter system kill session '''||sid||','||serial#||','||'@'||inst_id||''';'  from gv$session where SID=&SID;
+
+SQL Tune
+---------
+@/usr/local/MAS/COE_SWAT/OOD_SQLTUNE/ood_sqltune.sql
+
+
+Find User details from SQL ID
+-------------------------------
+SET LINES 400 PAGES 400
+COL USERNAME FOR A15
+
+SELECT INST_ID,USERNAME,SID,SERIAL#,EVENT,MACHINE,ROUND(LAST_CALL_ET/60) "Minutes Ran"  FROM GV$SESSION
+WHERE SQL_ID='&SQL_ID' ORDER BY MACHINE; 
+
+Active Sessions
+-----------------
+COL EVENT FOR A40
+COL MODULE FOR A33
+COL MACHINE FOR A25
+COL USERNAME FOR A12
+COL OSUSER FOR A10
+SET LINES 400
+SET PAGES 400
+SELECT INST_ID,USERNAME,SID,SERIAL#,EVENT,SQL_ID,ROUND(LAST_CALL_ET/60) "Minutes Ran",PREV_SQL_ID,MACHINE FROM GV$SESSION 
+WHERE STATUS='ACTIVE' AND USERNAME!='SYS' AND USERNAME!='SYSTEM' AND  USERNAME IS NOT NULL ORDER BY MACHINE;
+
+SQL Text of give SQL ID
+-------------------------
+SELECT DISTINCT SQL_TEXT FROM GV$SQL WHERE SQL_ID='&SQLID';
+
+
+SID To PID
+------------
+select v.sid,v.username,v.status,v.event,vp.spid from v$session v, v$process vp  where v.paddr = vp.addr and v.sid ='&sid';
+
+SQL Profiles and SQL IDs
+--------------------------
+select distinct p.name sql_profile_name,s.sql_id from dba_sql_profiles p, DBA_HIST_SQLSTAT s where p.name=s.sql_profile;
+
+AWR Report
+--------------
+SQL> @$ORACLE_HOME/rdbms/admin/awrrpt.sql
+
+
+pSQL Plan Details
+------------------
+
+Plan Details from Cursor
+----------------------------
+
+old   1: select sql_id,HASH_VALUE,PLAN_HASH_VALUE,CHILD_NUMBER FROM V$SQL WHERE sql_id='&SQL_ID';
+
+new   1: select sql_id,HASH_VALUE,PLAN_HASH_VALUE,CHILD_NUMBER FROM V$SQL WHERE sql_id= 
+'b8y791pp5utv4'
+
+SQL_ID         HASH_VALUE PLAN_HASH_VALUE CHILD_NUMBER
+
+-------------- ---------- --------------- ------------
+
+b8y791pp5utv4  1784506212      2432903365            0
+
+               1784506212      1684452844            1
+
+               1784506212      1684452844            2
+
+               1784506212      1604029855            3
+
+old   1: select * from table(dbms_xplan.display_cursor('&SQL_ID',0))
+
+new   1: select * from table(dbms_xplan.display_cursor('b8y791pp5utv4',0))
+
+PLAN_TABLE_OUTPUT
+
+
+
+select distinct 
+p.name sql_profile_name,
+s.sql_id
+from 
+dba_sql_profiles p,
+DBA_HIST_SQLSTAT s
+where
+p.name=s.sql_profile;
+
+/home/oracle/scripts/COE_SWAT/OOD_SQLTUNE/ood_sqltune.sql
+
+SQL> select sql_id,HASH_VALUE,PLAN_HASH_VALUE,CHILD_NUMBER FROM V$SQL WHERE sql_id='&SQL_ID';
+Enter value for sql_id: 7m35pdum6yy43
+old   1: select sql_id,HASH_VALUE,PLAN_HASH_VALUE,CHILD_NUMBER FROM V$SQL WHERE sql_id='&SQL_ID'
+new   1: select sql_id,HASH_VALUE,PLAN_HASH_VALUE,CHILD_NUMBER FROM V$SQL WHERE sql_id='7m35pdum6yy43'
+
+SQL_ID        HASH_VALUE PLAN_HASH_VALUE CHILD_NUMBER
+------------- ---------- --------------- ------------
+7m35pdum6yy43 2792323203      2404774876            0
+7m35pdum6yy43 2792323203      2404774876            1
+7m35pdum6yy43 2792323203      2404774876            2

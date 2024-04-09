@@ -1,0 +1,236 @@
+MUFGFUBPRD
+============
+mufgfubprd.opc.oracleoutsourcing.com:--
+=======================================
+
+CDB Level:
+----------
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+52.8840332
+
+SQL>  select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+2.59277344
+
+
+PDB Level:-
+------------
+SQL> alter session set container=PMUFG0H0;
+
+Session altered.
+
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+519.140625
+
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+172.194336
+
+FILES COUNT:-
+------------
+SQL> select count(*) from dba_data_files;
+
+  COUNT(*)
+----------
+        61
+
+SQL>  select count(*) from dba_temp_files;
+
+  COUNT(*)
+----------
+        10
+
+
+=========================================
+MUFGFUBTST:-
+mufgfubtst.opc.oracleoutsourcing.com
+=========================================
+CDB Level:
+----------
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+14.9475098
+
+SQL>   select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+.064453125
+
+
+PDB Level:
+-------------
+
+SQL> alter session set container=SMUFG0H0;
+
+Session altered.
+
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+273.690491
+
+SQL>  select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+22.8505859
+
+SQL>  select count(*) from dba_data_files;
+
+  COUNT(*)
+----------
+        24
+
+SQL> select count(*) from dba_temp_files;
+
+  COUNT(*)
+----------
+         2
+
+
+=============================================
+MUFGFUBDEV:-
+mufgfubdev.opc.oracleoutsourcing.com
+=============================================
+CDB Level:-
+------------
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+21.8859863
+
+SQL>  select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+1.81933594
+
+PDB Level:-
+-----------
+
+SQL> alter session set container=DMUFG0H0;
+
+Session altered.
+
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+634.538086
+
+SQL>  select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+31.4453125
+
+SQL> select count(*) from dba_data_files;
+
+  COUNT(*)
+----------
+        33
+
+SQL>  select count(*) from dba_temp_files;
+
+  COUNT(*)
+----------
+         3
+
+
+===========================================
+MUFGFUBUAT
+mufgfubuat-pub.opc.oracleoutsourcing.com:
+===========================================
+
+CDB Level:-
+------------
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+34.1027832
+
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+  .5546875
+
+PDB Level:-
+--------------
+
+SQL> alter session set container=TMUFG0H0;
+
+Session altered.
+
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_data_files;
+
+ SUM IN GB
+----------
+331.396484
+
+SQL> select sum(bytes/1024/1024/1024) "SUM IN GB" from dba_temp_files;
+
+ SUM IN GB
+----------
+32.1943359
+
+SQL> select count(*) from dba_data_files;
+
+  COUNT(*)
+----------
+        43
+
+SQL> select count(*) from dba_temp_files;
+
+  COUNT(*)
+----------
+         3
+
+
+==============================================
+MUFGFUBPRDODR
+mufgfubodr-pub.opc.oracleoutsourcing.com:
+==============================================
+CDB Level:
+
+DATAFILE SUM IN GB
+------------------
+    52.8840332
+
+
+TEMPFILE SUM IN GB
+------------------
+    2.01757813
+
+
+PDB Level:
+=============
+
+DATAFILE SUM IN GB
+------------------
+    519.140625
+
+
+TEMPFILE SUM IN GB
+------------------
+    36.4501953
+
+
+
+

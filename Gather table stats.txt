@@ -1,0 +1,80 @@
+21:00:02 SQL> show user
+USER is "SYS"
+21:00:02 SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                 
+---------- ------------------------------ ---------- ----------                 
+         2 PDB$SEED                       READ ONLY  NO                         
+         3 PMOMTST                        READ WRITE NO                         
+21:00:02 SQL> alter session set container=PMOMTST;
+
+Session altered.
+
+Elapsed: 00:00:00.01
+21:00:02 SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                 
+---------- ------------------------------ ---------- ----------                 
+         3 PMOMTST                        READ WRITE NO                         
+21:00:02 SQL> alter session set nls_date_format='DD-MON-YYYY:HH24:MI:SS';
+
+Session altered.
+
+Elapsed: 00:00:00.00
+21:00:02 SQL> select sysdate from dual;
+
+SYSDATE                                                                         
+--------------------                                                            
+21-NOV-2022:21:00:02                                                            
+
+Elapsed: 00:00:00.00
+21:00:02 SQL> 
+21:00:02 SQL> BEGIN
+21:00:02   2  dbms_stats.gather_table_stats('RMSINT',
+21:00:02   3  'ALS_INT_STG_FIF_GL_DATA_BK',
+21:00:02   4  estimate_percent => 10,
+21:00:02   5  method_opt => 'for all columns size auto',
+21:00:02   6  no_invalidate=>false,
+21:00:02   7  cascade => true,
+21:00:02   8  degree => 4);
+21:00:02   9  COMMIT;
+21:00:02  10  END;
+21:00:02  11  /
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:01.48
+21:00:04 SQL> 
+21:00:04 SQL> BEGIN
+21:00:04   2  dbms_stats.gather_table_stats('RMSINT',
+21:00:04   3  'ALS_INT_STG_FIF_GL_DATA_ROLLUP',
+21:00:04   4  estimate_percent => 10,
+21:00:04   5  method_opt => 'for all columns size auto',
+21:00:04   6  no_invalidate=>false,
+21:00:04   7  cascade => true,
+21:00:04   8  degree => 4);
+21:00:04   9  COMMIT;
+21:00:04  10  END;
+21:00:04  11  /
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:01.33
+21:00:05 SQL> 
+21:00:05 SQL> BEGIN
+21:00:05   2  dbms_stats.gather_table_stats('RMS01',
+21:00:05   3  'STG_FIF_GL_DATA',
+21:00:05   4  estimate_percent => 10,
+21:00:05   5  method_opt => 'for all columns size auto',
+21:00:05   6  no_invalidate=>false,
+21:00:05   7  cascade => true,
+21:00:05   8  degree => 4);
+21:00:05   9  COMMIT;
+21:00:05  10  END;
+21:00:05  11  /
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.33
+21:00:05 SQL> 
+21:00:05 SQL> spool off

@@ -1,0 +1,129 @@
+Weekend monitoring for FLXMIGOR Standby sync
+
+Hi Team,
+
+Please find the assignees below for the weekend monitoring of FLXMIGOR standby monitoring for each shift throughout the weekend.
+
+Please monitor the standby sync + Recovery area usage as per instructions provided in RFC, once every hour during your shifts.
+
+
+10PM IST --- 6AM
+12:30PM --- 8:30PM
+RFC 3-FNAWIKD (Monitor ADG FLXMIGOR during SIT2 migration)
+
+Action Plan:
+==================
+
+Jump Server: 168.138.64.39
+
+Database hosts:
+10.218.144.48
+10.218.144.9
+
+Instance in OMP: FLXMIGOR
+
+1) Verify standby is in sync with primary:
+
+. FLXMIGOR.env
+
+cd /home/oracle/bin
+
+source xxonline_FLXMIGOR1.env
+
+cd /u01/xxonline/sql
+
+sqlplus /as sysdba
+
+SQL> @show_database
+
+Session altered.
+
+
+NAME      DB_UNIQUE_NAME            OPEN_MODE    DATABASE_ROLE                            RESETLOGS_TIME             DBID
+--------- ------------------------- ------------ ---------------------------------------- -------------------- ----------
+FLXMIGOR  FLXMIGOR_j2v_yul (1)      READ ONLY WI PHYSICAL STANDBY [WAIT_FOR_LOG (1)]      21-MAR-2022 21:50:54 2723242008
+                                    TH APPLY
+
+SQL> @show_gap
+
+TIME                 THREAD#   ARCHIVED    APPLIED        GAP
+----------------- ---------- ---------- ---------- ----------
+25.08.23 16:22:45          1       3766       3766          0
+
+Verify that GAP should not be more than 1 or 2.
+
+
+2) Monitor the FRA usage:
+
+Used % Should not be more than 50%
+
+sqlplus /as sysdba
+
+set lines 444
+set pages 1000
+col NAME for a20
+select name,      
+round(space_limit / 1024 / 1024 / 1024) size_gb,      
+round(space_used  / 1024 / 1024 / 1024) used_gb,      
+decode(nvl(space_used,0),0,0,round((space_used/space_limit) * 100)) pct_used
+from v$recovery_file_dest
+order by name
+/
+
+SQL> set lines 444
+set pages 1000
+col NAME for a20
+select name,
+round(space_limit / 1024 / 1024 / 1024) size_gb,
+round(space_used  / 1024 / 1024 / 1024) used_gb,
+decode(nvl(space_used,0),0,0,round((space_used/space_limit) * 100)) pct_used
+from v$recovery_file_dest
+order by name
+/SQL> SQL> SQL>   2    3    4    5    6    7
+
+NAME                    SIZE_GB    USED_GB   PCT_USED
+-------------------- ---------- ---------- ----------
++RECOC1                   10240         18          0
+
+
+3) In case of doubt that apply is not moving/hung, connect to primary database as below, 
+do log switches on primary and verify that those sequences are getting applied on standby:
+
+
+sqlplus sys/<password_from_OMP>@FLXMIGOR_PRIM as sysdba
+
+SQL> show parameter uniq
+
+NAME                                 TYPE
+------------------------------------ --------------------------------
+VALUE
+------------------------------
+db_unique_name                       string
+FLXMIGOR
+SQL> alter system switch logfile;
+
+System altered.
+
+SQL> /
+
+System altered.
+
+SQL> archive log list;
+
+SQL> exit
+
+Now, connect back to standby and check that latest archives are applied on standby (latest sequence applied should increase)
+
+sqlplus / as sysdba 
+
+@show_gap --> latest sequence applied should increase here
+
+******************************************************************************
+
+We can also use below query to check the sync:
+
+select to_char(sysdate,'DD.MM.RR HH24:MI:SS') time, a.thread#, (select
+     max(sequence#) from v$archived_log where archived='YES' and thread#=a.thread#)
+     archived, max(a.sequence#) applied, (select max(sequence#) from v$archived_log 
+       where archived='YES' and thread#=a.thread#)-max(a.sequence#) gap from
+       v$archived_log a where a.applied='YES' group by a.thread#;

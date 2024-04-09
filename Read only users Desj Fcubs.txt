@@ -1,0 +1,49 @@
+READ ONLY USERS IN DESJ FCUBES
+
+Hi Wade,
+
+To fix below error 
+\"FCUBS121_DES_CDP\".\"FN_BO_GET_TRN_DESC_STMT\": invalid identifier
+
+I have run
+SQL> grant execute on FCUBS121.FN_BO_GET_TRN_DESC_STMT to FCUBS121_DES_CDP;
+grant execute on FCUBS121.FN_BO_GET_ACGL_DESC to FCUBS121_DES_CDP;
+grant execute on FCUBS121.FN_BO_GET_GL_DESC to FCUBS121_DES_CDP;
+grant execute on FCUBS121.FN_BO_GET_PARENT_ACGL to FCUBS121_DES_CDP;
+grant execute on FCUBS121.FN_BO_GET_RATE to FCUBS121_DES_CDP;
+grant execute on FCUBS121.FN_BO_AMT1_TO_AMT2 to FCUBS121_DES_CDP;
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+
+Grant succeeded.
+
+SQL>
+
+Kindly ask user to retest.
+
+Also kindly raise RFC to create below trigger for all read only users
+
+CREATE OR REPLACE TRIGGER SYS.set_default_schema
+after logon on FCUBS121_FSO.schema
+begin
+  execute immediate 'alter session set current_schema= FCUBS121';
+end;
+/
+
+Above is sample for FCUBS121_FSO readonly user. In RFC you can update complete list of readonly users which needs above trigger.
+
+Regards,
+Varun

@@ -1,0 +1,23 @@
+Retail: shelmomprd1/ORCL1: AnalyzeTables Successful!
+
+02:00:01 SQL> alter session set container=PSHELN;
+
+Session altered.
+
+Elapsed: 00:00:00.01
+02:00:01 SQL> EXECUTE DBMS_STATS.GATHER_SCHEMA_STATS(ownname => 'RMS01', estimate_percent => 45, options => 'GATHER AUTO',degree => 15,CASCADE=>TRUE);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:23.33
+02:00:25 SQL> EXECUTE DBMS_STATS.GATHER_SCHEMA_STATS(ownname => 'SLF01', estimate_percent => 45, options => 'GATHER AUTO',degree => 15,CASCADE=>TRUE);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:02.04
+02:00:27 SQL> EXECUTE DBMS_STATS.GATHER_SCHEMA_STATS(ownname => 'SLF_EAI', estimate_percent => 45, options => 'GATHER AUTO',degree => 15,CASCADE=>TRUE);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:03.82
+02:00:31 SQL> spool off

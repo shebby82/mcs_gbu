@@ -1,0 +1,80 @@
+Query to monitor FRA size:
+==============
+
+login to ldohsdesjsd01.oracleoutsourcing.com as orpdesj0h2 user
+
+Use below queries and check FRA size frequently
+
+sqlplus /as sysdba
+
+set lines 120
+break on report
+ 
+compute sum of percent_space_used on report
+compute sum of percent_space_reclaimable on report
+ 
+ 
+select file_type
+,      percent_space_used
+,      percent_space_reclaimable
+,      number_of_files
+from   v$recovery_area_usage
+order by 1
+/
+
+
+
+col name format a7
+clear breaks
+clear computes 
+ 
+select name
+,      round(space_limit / 1024 / 1024 / 1024) size_gb
+,      round(space_used  / 1024 / 1024 / 1024) used_gb
+,      decode(nvl(space_used,0),0,0,round((space_used/space_limit) * 100)) pct_used
+from v$recovery_file_dest
+order by name
+/
+
+**********************************************************
+If the used size is showing anything more than 50%, run below to clean-up archives that are already backed up:
+
+rman target /
+
+RMAN> delete noprompt archivelog all backedup 1 times to disk;
+
+then, start running below archive log backup + deletion script:
+
+Verify no rman backup is running right now , ps -ef | grep rman | grep pdesj0h2
+
+Then trigger below:
+
+rman target /
+RUN
+{
+  ALLOCATE CHANNEL C1 DEVICE TYPE DISK FORMAT '/ood_rmanbck/pdesj0h2/%d_%T_%U' ;
+  ALLOCATE CHANNEL C2 DEVICE TYPE DISK FORMAT '/ood_rmanbck/pdesj0h2/%d_%T_%U' ;
+  ALLOCATE CHANNEL C3 DEVICE TYPE DISK FORMAT '/ood_rmanbck/pdesj0h2/%d_%T_%U' ;
+  ALLOCATE CHANNEL C4 DEVICE TYPE DISK FORMAT '/ood_rmanbck/pdesj0h2/%d_%T_%U' ;
+  BACKUP AS COMPRESSED BACKUPSET ARCHIVELOG ALL until time  'SYSDATE - 4/24' delete input ;
+}
+
+
+****************************************************************
+
+Screen commands to monitor script execution:
+===========================================
+
+login to znohsdesj009.oracleoutsourcing.com as iapdesj0h2 user:
+
+list screen sessions 
+
+$ screen -ls
+
+resume screen session
+
+$sreen -rx <screen_name>
+
+detach screen session:
+
+ctrl a +d

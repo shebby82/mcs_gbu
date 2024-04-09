@@ -1,0 +1,46 @@
+1)Stop OFSAA :desjfaadevapp02.netbrejxj.vcnxidvc.oraclevcn.com (10.218.163.81)
+cd $FIC_DB_HOME/bin/
+./StopDIHWS.sh
+
+cd $FIC_DB_HOME/bin/
+./agentshutdown.sh
+
+cd $FIC_APP_HOME/icc/bin/
+./iccservershutdown.sh
+
+2) Stop Weblogic
+Connect to 10.218.163.17
+Connect to console and stop services =>
+http://10.218.163.17:5021/console
+
+cd /u01/ofsaa/shared/user_projects/domains/ofsaa_domain/bin
+./stopNodeManager.sh
+
+ 
+3)Stop OHS
+Connect to 10.218.163.17
+cd /u01/ofsaa/shared/user_projects/domains/ohs_domain/bin
+./stopComponent.sh desjfaadevapp01
+./stopNodeManager.sh
+
+4)Connect to 10.218.163.81
+cd $FIC_APP_HOME/common/FICServer/bin/
+./stopofsaai.sh
+
+5)Stop ODI agent
+connect to 10.218.163.81
+cd /u01/ofsaa/local/user_projects/domains/odi_domain/bin
+./agentstop.sh -NAME=OracleDIAgent1
+./stopNodeManager.sh
+
+6) Stop Database
+Connect to 10.218.162.130 (or) 10.218.162.131 as oracle user
+set the environment to CDBDEV by running . CDBDEV.env
+
+SQL> show pdbs
+SQL> alter pluggable database PFAADEV close instances=all;
+SQL> show pdbs
+
+open mode for PFAADEV from show pdbs output should show "MOUNTED" now. 
+
+=================================================================================

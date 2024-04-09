@@ -1,0 +1,126 @@
+RFC 3-ED8IVQL (OCI DEV7: Restore - Filesystem from 3-EBOK2VT and DB from latest GRP)
+
+
+Saurabh/Team, 
+
+I do not see the filesystem restore details for “ofsaa8” and “ftpshare” directories in the RFC.
+
+Please refer the RFC instructions: - “Restore only File system backup from 3-EBOK2VT RFC (Dont restore  DB from the GRP in this backup) ”
+
+We cannot proceed with next steps in OFSAA until this is completed.
+@Randhir Muthyala/@Shabani Biboze : Could you guys help to get this RFC completed?
+
+Thanks & Regards,
+Asish
+
+
+Action Plan
+============
+ssh 10.218.163.35
+cd /u01/ofsaa/local
+
+validate backup for ofsaa8 and ftpshare done on RFC 3-EBOK2VT
+
+$ hostname -i
+10.218.163.35
+$ pwd
+/u01/ofsaa/local
+$ ls -ltr 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ofsaa8.tar
+-rw-r--r--. 1 oracle oinstall 32126464000 Nov  8 23:47 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ofsaa8.tar
+$ ls -ltr 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar
+-rw-r--r--. 1 oracle oinstall 129554841600 Nov  8 23:57 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar
+
+
+Restore Files System
+=====================
+Restore ofsaa8
+cd /u01/ofsaa/local
+#mv ofsaa8 ofsaa8_3-ED8IVQL
+nohup cp -rf /u01/ofsaa/local/ofsaa8 /u01/ofsaa/shared/ofsaa8_3-ED8IVQL > 3-ED8IVQ_ofsaa8.log &
+nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ofsaa8.tar > 3-EBOK2VT_ofsaa8.tar.log &
+
+
+Restore ftpshare
+cd /u01/ofsaa/local
+#mv ftpshare ftpshare_3-ED8IVQL
+nohup cp -rf /u01/ofsaa/local/ftpshare /u01/ofsaa/shared/ftpshare_3-ED8IVQL > 3-ED8IVQ_ftpshare.log &
+nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar > 3-EBOK2VT_ftpshare.tar.log  &
+
+validate new ofsaa8 and ftpshare
+cd /u01/ofsaa/local
+ls -ld ofsaa8
+ls -ld ftpshare
+
+Backup
+=======
+ nohup tar -cvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar ftpshare > 3-EBOK2VT_ftpshare.tar.log   &
+ nohup tar -cvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ofsaa8.tar ofsaa8  > 3-EBOK2VT_ofsaa8.tar.log &
+
+nohup cp -rf /u01/ofsaa/local/ftpshare /u01/ofsaa/shared/ftpshare_3-ED8IVQL > 3-ED8IVQ_ftpshare.log &
+nohup cp -rf /u01/ofsaa/local/ofsaa8 /u01/ofsaa/shared/ofsaa8_3-ED8IVQL > 3-ED8IVQ_ofsaa8.log &
+
+====================================================================================================================
+$ mkdir ftpshare_3-ED8IVQL ofsaa8_3-ED8IVQL
+you have mail in /var/spool/mail/oracle
+
+$ nohup cp -rf /u01/ofsaa/local/ftpshare /u01/ofsaa/shared/ftpshare_3-ED8IVQL > 3-ED8IVQ_ftpshare.log &
+[1]     9207
+$ nohup: ignoring input and redirecting stderr to stdout
+
+$ nohup cp -rf /u01/ofsaa/local/ofsaa8 /u01/ofsaa/shared/ofsaa8_3-ED8IVQL > 3-ED8IVQ_ofsaa8.log &
+[2]     9593
+$ nohup: ignoring input and redirecting stderr to stdout
+
+$ jobs -l
+[2] + 9593       Running                 nohup cp -rf /u01/ofsaa/local/ofsaa8 /u01/ofsaa/shared/ofsaa8_3-ED8IVQL > 3-ED8IVQ_ofsaa8.log &
+[1] - 9207       Running                 nohup cp -rf /u01/ofsaa/local/ftpshare /u01/ofsaa/shared/ftpshare_3-ED8IVQL > 3-ED8IVQ_ftpshare.log &
+
+$ du -sh /u01/ofsaa/shared/ofsaa8_3-ED8IVQL
+31G     /u01/ofsaa/shared/ofsaa8_3-ED8IVQL
+$
+$ du -sh /u01/ofsaa/shared/ftpshare_3-ED8IVQL
+122G    /u01/ofsaa/shared/ftpshare_3-ED8IVQL
+
+cd /u01/ofsaa/local
+nohup rm -rf ofsaa8 &
+nohup rm -rf ftpshare &
+
+$ nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ofsaa8.tar > 3-EBOK2VT_ofsaa8.tar.log &
+[1]     30096
+
+$ nohup: ignoring input and redirecting stderr to stdout
+
+$ nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar > 3-EBOK2VT_ftpshare.tar.log  &
+[2]     30357
+$ nohup: ignoring input and redirecting stderr to stdout
+
+$ jobs -l
+[2] + 30357      Running                 nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar > 3-EBOK2VT_ftpshare.tar.log  &
+[1] - 30096      Running                 nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ofsaa8.tar > 3-EBOK2VT_ofsaa8.tar.log &
+
+$ jobs -l
+[2] + 30357      Running                 nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar > 3-EBOK2VT_ftpshare.tar.log  &
+[1] - 30096      Done                    nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ofsaa8.tar > 3-EBOK2VT_ofsaa8.tar.log &
+
+$ jobs -l
+[2] + 30357      Done                    nohup tar -xvf 3-EBOK2VT_RETENTION_UNTIL_09_FEB_2023_ftpshare.tar > 3-EBOK2VT_ftpshare.tar.log  &
+
+$ ls -ld ofsaa8
+drwxr-xr-x. 87 oracle oinstall 4096 Nov  8 08:42 ofsaa8
+$ ls -ld ftpshare
+drwxr-xr-x. 15 oracle oinstall 4096 Nov  8 06:17 ftpshare
+
+***********************************************************************************************************
+Space Remain on MT home /u01/ofsaa/local is only 23G
+$ df -h /u01/ofsaa/local
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_u01  1.0T 1001G   23G  98% /u01/ofsaa/local
+
+Total space neede is 121G + 30G = 151G
+121G    ftpshare
+30G     ofsaa8
+
+We need more space on /u01/ofsaa/local to do restore so, I will backup directories to /u01/ofsaa/shared before restore started.
+
+So, I guess I need to tar current ftpshare & ofsaa8 then delete them before 
+restore happening to have enough space for restore.

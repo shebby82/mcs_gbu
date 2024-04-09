@@ -1,0 +1,261 @@
+For investigation on network side ,  we need the below details :
+1. Briefly describe the issue.
+Failing to establish sftp connection to int-sftp.mfsadmin.com
+
+Connection should use a VPN connection between OCI and our host on the AWS side.
+
+2. When did the issue begin?  
+The issue began Friday, 10/21. 
+
+3. Has this service/application worked before?
+4. Is it intermittent or continuous?
+5. Connectivity details:
+         a) Source IP address/hostname
+         b) Destination IP address/hostname
+         c) Port number and application type
+         d) Tenancy name
+         e) WAN mode of connectivity: VPN, FC, IG, NG, Proxy
+6. Troubleshooting:
+         a) Ping output from the source to the destination
+         b) Traceroute output from the source to destination
+         c) Telnet output from the source to destination on the specified port number
+
+***********************************************************************************************
+
+Failing to establish sftp connection to int-sftp.mfsadmin.com
+
+Connection should use a VPN connection between OCI and our host on the AWS side.
+
+The issue began Friday, 10/21. 
+
+       a) Source IP address/hostname: 140.87
+
+ b) Destination IP address/hostname: int-sftp.mfsadmin.com
+
+ c) Port number and application type: 22
+
+connectivity: VPN,
+
+
+[root@vmohsmufg011 ~]# iptables -S
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+[root@vmohsmufg011 ~]# iptables -L
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination
+
+Chain FORWARD (policy ACCEPT)
+target     prot opt source               destination
+
+Chain OUTPUT (policy ACCEPT)
+target     prot opt source               destination
+
+We have SFTP server connection issue from App server to sftp server. the Collab SR 3-34669629609 has been opened to Newtwork team to help resolve the issue. right now we workaround solution of copying reports manually from App server to SFTP server.
+
+login to FCUBS app server and run copy command as shown below
+
+$ cd /u01/fcubs/shared/FCUBS/reports/000/
+$ ls -ltr
+cd <choose most recent folder/Reports or check date>
+
+e.g $ cd 23-10-2023
+    $ pwd 
+      /u01/fcubs/shared/FCUBS/reports/000/23-10-2023
+
+Then copy all files/reports to SFTP server
+
+$ cp * /interface/i_mufg/mufgfubprd/outgoing/
+
+Change persmission
+
+$ chmod 765 *
+
+RMS - Remote Hardware Support Engineer
+
+
+IPSEC-I-337874436-AWS-IR-1
+Static route CIDR block:
+10.156.128.0/17, 172.31.0.0/16, 10.162.0.0/22, 10.156.156.0/24, 10.163.1.0/25
+
+
+**************************************************************************************
+/u01/fcubs/shared/FCUBS/reports/
+
+/u01/fcubs/shared/FCUBS/reports/
+/interface/j_mufg/mufgfubuat/outgoing/
+
+/interface/i_mufg/mufgfubprd/outgoing
+
+
+pw
+
+INSTANCE: MUFGFUBPRD : MUFGFUBPRD: 364571888
+
+vmohsmufg011-pub.opc.oracleoutsourcing.com 
+
+dig +short sftp.mfsadmin.com
+
+/u01/fcubs/local/EOD_SFTP_SCRIPT/eod_sftp.sh 
+
+yum intstall nc -y
+nc -vz sftpaws.mfsadmin.com 22
+
+sftp testing555@sftp.mfsadmin.com
+
+RFC 3-FTTDQ1X  
+RFC 3-FSSP2VE 
+
+3-FTTDQ1X (Oracle VPN connection Migration [Setup Egress rule])
+3-FSSP2VE (Oracle VPN connection Migration (Binding file update))
+
+/u01/fcubs/shared/FCUBS/reports/000/ /incoming/eod/
+
+/u01/fcubs/local/EOD_SFTP_SCRIPT/eod_sftp.sh /u01/fcubs/shared/FCUBS/reports/000/ /incoming/eod/ sftp.mfsadmin.com
+
+files location l   997429 Oct 23 19:23 000_MSRSWTOD_01888392.xls
+-rw-r-----. 1 o
+
+cat /u01/fcubs/local/EOD_SFTP_SCRIPT/password.pwd
+
+cd /u01/fcubs/shared/FCUBS/reports/000/23-10-2023
+cp * /interface/i_mufg/mufgfubprd/outgoing/
+
+[oracle@vmohsmufg011 outgoing]$ dig +short sftpaws.mfsadmin.com
+stack-v-nlb-cd2jcf2e4vyj-bb43b5ba43517b64.elb.eu-west-1.amazonaws.com.
+108.128.233.71
+99.81.139.59
+
+
+RFC 3-FXD0A0Z: Firewall Rule Update
+
+AP
+-----
+Include below details to add egress rules:
+Subnet: Net-Prod-PvtMT01
+
+Security List: SL-Prod-PvtMT01-01
+IP adrs: 108.128.233.71
+IP adrs: 99.81.139.59
+port: 22
+
+int-sftpaws.mfsadmin.com
+
+nc -vz 10.156.171.93 22
+nc -vz 10.156.181.222 22
+
+
+server IP: 140.87.18.131
+
+vmohsmufg011-pub.opc.oracleoutsourcing.com
+
+Chakib.khemici@oracle.com
+
+
+SRC: 140.87.18.131
+Dest: int-sftp.mfsadmin.com
+10.156.171.93
+10.156.181.222
+Port:22
+
+SFTP server in AWS
+
+remove ingress rule for 10.156.173.28 all IPs
+
+Add engress on SL-VCN01-01
+
+SL-VCN01-01
+Ingress Rules
+No 10.156.128.0/17
+port 22
+
+netstat -rn
+ifconfig
+route
+
+******************************************************************************
+[oracle@vmohsmufg011 ~]$ netstat -rn
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
+0.0.0.0         140.87.18.129   0.0.0.0         UG        0 0          0 eth0
+140.87.18.128   0.0.0.0         255.255.255.240 U         0 0          0 eth0
+169.254.0.0     0.0.0.0         255.255.0.0     U         0 0          0 eth0
+[oracle@vmohsmufg011 ~]$ route
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+default         140.87.18.129   0.0.0.0         UG    0      0        0 eth0
+140.87.18.128   *               255.255.255.240 U     0      0        0 eth0
+link-local      *               255.255.0.0     U     0      0        0 eth0
+[oracle@vmohsmufg011 ~]$ ifconfig
+eth0      Link encap:Ethernet  HWaddr 02:00:17:00:5C:DF
+          inet addr:140.87.18.131  Bcast:140.87.18.143  Mask:255.255.255.240
+          UP BROADCAST RUNNING MULTICAST  MTU:9000  Metric:1
+          RX packets:400932702 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:403155340 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:461967569536 (430.2 GiB)  TX bytes:286632156432 (266.9 GiB)
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:20233956 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:20233956 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:15049309838 (14.0 GiB)  TX bytes:15049309838 (14.0 GiB)
+
+[root@vmohsmufg011 etc]# iptables -L
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination
+
+Chain FORWARD (policy ACCEPT)
+target     prot opt source               destination
+
+Chain OUTPUT (policy ACCEPT)
+target     prot opt source               destination
+
+
+[root@vmohsmufg011 ~]# traceroute -T -p 22 10.156.173.28
+traceroute to 10.156.173.28 (10.156.173.28), 30 hops max, 60 byte packets
+ 1  140.91.202.7 (140.91.202.7)  0.097 ms 140.91.202.26 (140.91.202.26)  0.104 ms  0.091 ms
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  10.156.173.28 (10.156.173.28)  80.338 ms  79.539 ms  80.317 ms
+[root@vmohsmufg011 ~]# nc -v 140.87.64.123 22
+
+[root@vmohsmufg011 etc]# uname -a
+Linux vmohsmufg011 4.1.12-124.77.2.el6uek.x86_64 #2 SMP Wed Jul 12 03:34:26 PDT 2023 x86_64 x86_64 x86_64 GNU/Linux
+[root@vmohsmufg011 etc]#
+
+[root@vmohsmufg011 etc]# cat /etc/redhat-release
+Red Hat Enterprise Linux Server release 6.10 (Santiago)
+
+[root@vmohsmufg011 ~]#  traceroute -T -p 22 10.156.171.93
+traceroute to 10.156.171.93 (10.156.171.93), 30 hops max, 60 byte packets
+ 1  140.91.202.6 (140.91.202.6)  0.099 ms 140.91.202.30 (140.91.202.30)  0.058 ms 140.91.202.27 (140.91.202.27)  0.068 ms
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  10.156.171.93 (10.156.171.93)  74.756 ms  74.741 ms  74.686 ms
+ 6  10.156.171.93 (10.156.171.93)  75.042 ms  75.387 ms  75.164 ms
+[root@vmohsmufg011 ~]#
+[root@vmohsmufg011 ~]#  traceroute -T -p 22 10.156.181.222
+traceroute to 10.156.181.222 (10.156.181.222), 30 hops max, 60 byte packets
+ 1  140.91.202.2 (140.91.202.2)  0.104 ms  0.077 ms 140.91.202.3 (140.91.202.3)  0.083 ms
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  10.156.181.222 (10.156.181.222)  74.998 ms  74.903 ms  74.955 ms
+ 6  10.156.181.222 (10.156.181.222)  75.483 ms  75.242 ms  75.383 ms
+
+
+
+*******************************************************************************************
+grep -Ril “67.210.211.20” /
+grep --include=\*.{conf,config} -rnw  / -e "67.210.211.20
+traceroute -T -p 22 10.156.173.28
+
+
+AWS Dest: int-sftp.mfsadmin.com
+10.156.171.93. load balancer 
+10.156.181.222 load balancer

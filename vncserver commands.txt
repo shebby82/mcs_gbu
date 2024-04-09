@@ -1,0 +1,52 @@
+[sbiboze@desjfaadevapp02 ~]$ vncserver -list
+
+TigerVNC server sessions:
+
+X DISPLAY #     PROCESS ID
+[sbiboze@desjfaadevapp02 ~]$ vncserver
+
+You will require a password to access your desktops.
+
+Password:
+Verify:
+Would you like to enter a view-only password (y/n)?
+A view-only password is not used
+xauth:  file /home/sbiboze/.Xauthority does not exist
+
+New 'desjfaadevapp02:2 (sbiboze)' desktop is desjfaadevapp02:2
+
+Creating default startup script /home/sbiboze/.vnc/xstartup
+Creating default config /home/sbiboze/.vnc/config
+Starting applications specified in /home/sbiboze/.vnc/xstartup
+Log file is /home/sbiboze/.vnc/desjfaadevapp02:2.log
+
+
+[sbiboze@desjfaadevapp02 ~]$ view /home/sbiboze/.vnc/desjfaadevapp02:2.log
+Xvnc TigerVNC 1.8.0 - built Nov 10 2020 08:26:42
+Copyright (C) 1999-2017 TigerVNC Team and many others (see README.txt)
+See http://www.tigervnc.org for information on TigerVNC.
+Underlying X server release 12004000, The X.Org Foundation
+
+
+Wed Jan 11 06:30:19 2023
+ vncext:      VNC extension running!
+ vncext:      Listening for VNC connections on all interface(s), port 5902
+ vncext:      created VNC server for screen 0
+
+Wed Jan 11 06:30:23 2023
+ ComparingUpdateTracker: 0 pixels in / 0 pixels out
+ ComparingUpdateTracker: (1:-nan ratio)
+
+[sbiboze@desjfaadevapp02 ~]$ view /home/sbiboze/.vnc/desjfaadevapp02:2.log
+[sbiboze@desjfaadevapp02 ~]$ vncserver -list
+
+TigerVNC server sessions:
+
+X DISPLAY #     PROCESS ID
+:2              8797
+[sbiboze@desjfaadevapp02 ~]$ vncserver -kill :2
+Killing Xvnc process ID 8797
+[sbiboze@desjfaadevapp02 ~]$
+
+Link
+https://www.commandlinux.com/man-page/man1/vncserver.1.html

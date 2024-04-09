@@ -1,0 +1,162 @@
+OLD RFCs Title
+3-FPH6BWF(Oracle VPN connection Migration (Binding file & Firewall rules- MUFGFUBUAT))
+3-FROV93A(Oracle VPN connection Migration (Binding file & Firewall rules- MUFGFUBDEV))
+3-FROV93F(Oracle VPN connection Migration (Binding file & Firewall rules- MUFGFUBTST))
+
+NEW Title wich include Firewall changes
+3-FPH6BWF (Oracle VPN connection Migration (Binding file & Firewall rules- MUFGFUBUAT))
+3-FROV93A (Oracle VPN connection Migration (Binding file & Firewall rules- MUFGFUBDEV))
+3-FROV93F (Oracle VPN connection Migration (Binding file & Firewall rules- MUFGFUBTST)
+
+UAT
+----
+[oracle@vmohsmufg004 binding]$ hostname -i
+140.87.18.89
+[oracle@vmohsmufg005 binding]$ hostname -i
+140.87.18.88
+
+
+DEV
+------
+[sbiboze@vmohsmufg002 ~]$ hostname -i
+140.87.18.83
+[sbiboze@vmohsmufg003 ~]$ hostname -i
+140.87.18.84
+
+TST
+-----
+vmohsmufg008.neteymoui.vcnubpzs.oraclevcn.com
+140.87.18.86
+vmohsmufg007.neteymoui.vcnubpzs.oraclevcn.com
+140.87.18.85
+
+PROD
+------
+vmohsmufg011-pub.opc.oracleoutsourcing.com
+vmohsmufg011-pub.opc.oracleoutsourcing.com
+
+
+
+Adding Egress Rules:
+UAT-Rule
+10.156.207.65
+10.156.208.26
+port 1514
+
+DEV-Rule
+10.156.241.147
+port 1414
+
+UAT, DEV & TST
+Subnet: Net-NonProd-PvtMT01
+Security List: SL-NonProd-PvtMT01-01
+
+TST, UAT and DEV sharing same SL.
+
+PROD:
+Subnet: Net-Prod-PvtMT01
+Security List: SL-Prod-PvtMT01-01
+
+
+UAT
+--------
+
+[oracle@vmohsmufg005 binding]$ hostname -i
+140.87.18.88
+[oracle@vmohsmufg005 binding]$ cp .bindings .bindings_3-FPH6BWF
+[oracle@vmohsmufg005 binding]$ ls *bindings*
+ls: cannot access *bindings*: No such file or directory
+[oracle@vmohsmufg005 binding]$ ls -al
+total 97
+drwxrwxrwx. 2 oracle oinstall     2 Sep 20 15:40 .
+drwxrwxrwx. 3 oracle oinstall     1 Sep 26  2016 ..
+-rwxr-xr-x. 1 oracle oinstall 42586 Sep  8 16:21 .bindings
+-rwxr-xr-x. 1 oracle oinstall 42586 Sep 20 15:40 .bindings_3-FPH6BWF
+[oracle@vmohsmufg005 binding]$ grep 1514 .bindings
+EmsQcf2/RefAddr/4/Content=1514
+EmsQcf/RefAddr/29/Content=67.210.211.14(1514),67.210.211.15(1514)
+EmsQcf/RefAddr/4/Content=1514
+EmsQcf1/RefAddr/29/Content=67.210.211.14(1514),67.210.211.15(1514)
+EmsQcf2/RefAddr/29/Content=67.210.211.14(1514),67.210.211.15(1514)
+EmsQcf1/RefAddr/102/Content=67.210.211.14(1514),67.210.211.15(1514)
+EmsQcf/RefAddr/102/Content=67.210.211.14(1514),67.210.211.15(1514)
+EmsQcf1/RefAddr/4/Content=1514
+EmsQcf2/RefAddr/102/Content=67.210.211.14(1514),67.210.211.15(1514)
+[oracle@vmohsmufg005 binding]$ sed -i 's/67.210.211.14/10.156.207.65/g' .bindings
+[oracle@vmohsmufg005 binding]$ sed -i 's/67.210.211.15/10.156.208.26/g' .bindings
+[oracle@vmohsmufg005 binding]$ grep 1514 .bindings
+EmsQcf2/RefAddr/4/Content=1514
+EmsQcf/RefAddr/29/Content=10.156.207.65(1514),10.156.208.26(1514)
+EmsQcf/RefAddr/4/Content=1514
+EmsQcf1/RefAddr/29/Content=10.156.207.65(1514),10.156.208.26(1514)
+EmsQcf2/RefAddr/29/Content=10.156.207.65(1514),10.156.208.26(1514)
+EmsQcf1/RefAddr/102/Content=10.156.207.65(1514),10.156.208.26(1514)
+EmsQcf/RefAddr/102/Content=10.156.207.65(1514),10.156.208.26(1514)
+EmsQcf1/RefAddr/4/Content=1514
+EmsQcf2/RefAddr/102/Content=10.156.207.65(1514),10.156.208.26(1514)
+
+DEV
+-------
+[oracle@vmohsmufg002 binding]$ cp .bindings .bindings_3-FROV93A
+[oracle@vmohsmufg002 binding]$ ls -al
+total 97
+drwxrwxrwx. 2 oracle oinstall     2 Sep 20 20:04 .
+drwxrwxrwx. 3 oracle oinstall     1 Aug 11  2016 ..
+-rwxr-xr-x. 1 oracle oinstall 42461 Sep  8 19:49 .bindings
+-rwxr-xr-x. 1 oracle oinstall 42461 Sep 20 20:04 .bindings_3-FROV93A
+[oracle@vmohsmufg002 binding]$ grep 1414 .bindings
+EmsQcf2/RefAddr/4/Content=1414
+EmsQcf/RefAddr/29/Content=67.210.211.13(1414)
+EmsQcf/RefAddr/4/Content=1414
+EmsQcf1/RefAddr/29/Content=67.210.211.13(1414)
+EmsQcf2/RefAddr/29/Content=67.210.211.13(1414)
+EmsQcf1/RefAddr/102/Content=67.210.211.13(1414)
+EmsQcf/RefAddr/102/Content=67.210.211.13(1414)
+EmsQcf1/RefAddr/4/Content=1414
+EmsQcf2/RefAddr/102/Content=67.210.211.13(1414)
+[oracle@vmohsmufg002 binding]$ sed -i 's/67.210.211.13/10.156.241.147/g' .bindings
+[oracle@vmohsmufg002 binding]$ grep 1414 .bindings
+EmsQcf2/RefAddr/4/Content=1414
+EmsQcf/RefAddr/29/Content=10.156.241.147(1414)
+EmsQcf/RefAddr/4/Content=1414
+EmsQcf1/RefAddr/29/Content=10.156.241.147(1414)
+EmsQcf2/RefAddr/29/Content=10.156.241.147(1414)
+EmsQcf1/RefAddr/102/Content=10.156.241.147(1414)
+EmsQcf/RefAddr/102/Content=10.156.241.147(1414)
+EmsQcf1/RefAddr/4/Content=1414
+EmsQcf2/RefAddr/102/Content=10.156.241.147(1414)
+[oracle@vmohsmufg002 binding]$
+
+
+TST
+------
+
+[oracle@vmohsmufg008 binding]$ cp .bindings .bindings_3-FROV93F
+[oracle@vmohsmufg008 binding]$ ls -al
+total 98
+drwxr-x---. 3 oracle oinstall     3 Sep 20 16:21 .
+drwxr-x---. 3 oracle oinstall     1 Sep  7  2016 ..
+drwxr-xr-x. 2 oracle oinstall     1 Sep 30  2016 backup
+-rw-r-----. 1 oracle oinstall 42466 Sep  8 15:36 .bindings
+-rw-r-----. 1 oracle oinstall 42466 Sep 20 16:21 .bindings_3-FROV93F
+[oracle@vmohsmufg008 binding]$ grep 1414 .bindings
+EmsQcf2/RefAddr/4/Content=1414
+EmsQcf/RefAddr/29/Content=67.210.211.13(1414)
+EmsQcf/RefAddr/4/Content=1414
+EmsQcf1/RefAddr/29/Content=67.210.211.13(1414)
+EmsQcf2/RefAddr/29/Content=67.210.211.13(1414)
+EmsQcf1/RefAddr/102/Content=67.210.211.13(1414)
+EmsQcf/RefAddr/102/Content=67.210.211.13(1414)
+EmsQcf1/RefAddr/4/Content=1414
+EmsQcf2/RefAddr/102/Content=67.210.211.13(1414)
+[oracle@vmohsmufg008 binding]$ sed -i 's/67.210.211.13/10.156.241.147/g' .bindings
+[oracle@vmohsmufg008 binding]$ grep 1414 .bindings
+EmsQcf2/RefAddr/4/Content=1414
+EmsQcf/RefAddr/29/Content=10.156.241.147(1414)
+EmsQcf/RefAddr/4/Content=1414
+EmsQcf1/RefAddr/29/Content=10.156.241.147(1414)
+EmsQcf2/RefAddr/29/Content=10.156.241.147(1414)
+EmsQcf1/RefAddr/102/Content=10.156.241.147(1414)
+EmsQcf/RefAddr/102/Content=10.156.241.147(1414)
+EmsQcf1/RefAddr/4/Content=1414
+EmsQcf2/RefAddr/102/Content=10.156.241.147(1414)

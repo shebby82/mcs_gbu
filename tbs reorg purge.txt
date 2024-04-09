@@ -1,0 +1,213 @@
+Non prod RFC 3-E7659NR --DONE
+Prod RFC 3-E8TMZ9J  Need Action Plan
+
+RFC 3-E8TMZ9J - ACOROTMPRD--->pls update AP
+
+Action Plan
+===============
+
+1. Pre HC & Set BO
+
+2. Login to ACOROTMTST DB & Take the RMAN L0 backup.
+
+
+3. Once Backup is completed, Proceed with below steps
+
+4. Create the LOB tablespaces
+	
+
+	Login to PDB 
+	@CREATE_TBS_LOB1_REORG.sql
+	@CREATE_TBS_LOB2_REORG.sql
+	@CREATE_TBS_LOB3_REORG.sql
+
+	@CREATE_TBS_LOB4_REORG.sql
+	
+
+5. Rebuild the LOB4 objects
+	Note:
+
+	Run the big LOB one 1 in each node
+	
+	@LOB4_LOB_PART.sql
+	@LOB4_IND_PART.sql
+	@LOB4_LOB_SEG.sql
+
+
+	
+	Note:
+	-----
+	* Add the datafile as & when tablespace reaching 80% & above	
+
+	* Monitor the alert logs
+	* Monitor the temp tablespace
+
+
+6. Once all LOB4 objects moved to LOB4_REORG, drop the LOB4 tablespace
+
+	DROP TABLESPACE LOB4  INCLUDING CONTENTS AND DATAFILES;
+
+7. Repeat step 5,6  for LOB3 objects
+
+
+8. Repeat step 5,6  for LOB2 objects
+
+9. Repeat step 5,6  for LOB1 objects
+
+
+10. Rename the tablespaces
+          alter tablespace LOB1_REORG rename to LOB1;
+
+          alter tablespace LOB2_REORG rename to LOB2;
+
+          alter tablespace LOB3_REORG rename to LOB3;
+
+	  alter tablespace LOB4_REORG rename to LOB4;
+
+
+Duration: 24 hrs
+Downtime: Yes
+
+
+Implementation
+===============
+DB - ReOrg Completed
+
+
+
+===============================================
+
+Pre HC - All URL's are working fine
+
+
+
+==================================================
+
+DB - Re-Org Logs
+------------------
+
+
+[oracle@acorotmtst ~]$ hostname -i
+132.240.123.131
+[oracle@acorotmtst ~]$
+
+
+[oracle@acorotmtst 3-E7659NR]$ pwd
+/home/oracle/3-E7659NR
+[oracle@acorotmtst 3-E7659NR]$
+
+
+[oracle@acorotmtst 3-E7659NR]$ ls -lrt *log
+
+-rwxr-xr-x 1 oracle oinstall 1112 Oct 21 01:33 CREATE_TBS_LOB1_REORG.log
+
+-rwxr-xr-x 1 oracle oinstall 1112 Oct 21 01:33 CREATE_TBS_LOB2_REORG.log
+
+-rwxr-xr-x 1 oracle oinstall 1112 Oct 21 01:34 CREATE_TBS_LOB3_REORG.log
+
+-rwxr-xr-x 1 oracle oinstall 1112 Oct 21 01:34 CREATE_TBS_LOB4_REORG.log
+
+-rwxr-xr-x 1 oracle oinstall 3685 Oct 21 03:32 index_rebuild_lob4.log
+
+-rwxr-xr-x 1 oracle oinstall 1468 Oct 21 06:51 LOB3_LOB_PART.log
+
+-rwxr-xr-x 1 oracle oinstall  517 Oct 21 07:33 LOB3_LOB_SEG.log
+
+-rwxr-xr-x 1 oracle oinstall 3580 Oct 21 07:42 index_rebuild_lob3.log
+
+-rwxr-xr-x 1 oracle oinstall 1468 Oct 21 08:31 LOB2_LOB_PART.log
+
+-rwxr-xr-x 1 oracle oinstall 1409 Oct 21 09:50 LOB2_LOB_SEG.log
+
+-rwxr-xr-x 1 oracle oinstall 2694 Oct 21 09:56 index_rebuild_lob2.log
+
+-rwxr-xr-x 1 oracle oinstall 1620 Oct 21 10:42 LOB1_LOB_PART.log
+
+-rwxr-xr-x 1 oracle oinstall 1000 Oct 21 10:48 LOB1_LOB_SEG.log
+
+-rwxr-xr-x 1 oracle oinstall 3375 Oct 21 10:53 index_rebuild_lob1.log
+
+[oracle@acorotmtst 3-E7659NR]$
+
+
+
+====================================================================================
+
+
+Before Re-Org of LOB1,LOB2,LOB3,LOB4 tablespace :
+----------------------------------------------
+
+
+Disk Group            Sector   Block   Allocation
+
+Name                    Size    Size    Unit Size State       Type   Total Size (MB) Used Size 
+(MB) Pct. Used
+
+-------------------- ------- ------- ------------ ----------- ------ --------------- 
+-------------- ---------
+
+DATA                     512   4,096    4,194,304 CONNECTED   EXTERN       4,194,304      
+3,430,196     81.78
+
+RECO                     512   4,096    4,194,304 CONNECTED   EXTERN         839,680        
+146,408     17.44
+
+                                                                     --------------- 
+--------------
+
+Grand Total:                                                               5,033,984      
+3,576,604
+
+
+
+====================================================================================
+
+
+After Re-Org of LOB1,LOB2,LOB3,LOB4 tablespace :
+----------------------------------------------
+
+
+
+Disk Group            Sector   Block   Allocation
+
+Name                    Size    Size    Unit Size State       Type   Total Size (MB) Used Size 
+(MB) Pct. Used
+
+-------------------- ------- ------- ------------ ----------- ------ --------------- 
+-------------- ---------
+
+DATA                     512   4,096    4,194,304 CONNECTED   EXTERN       4,194,304        
+889,476     21.21
+
+RECO                     512   4,096    4,194,304 CONNECTED   EXTERN         839,680        
+358,280     42.67
+
+                                                                     --------------- 
+--------------
+
+Grand Total:                                                               5,033,984      
+1,247,756
+
+
+
+Re-Org completed for top space consuming LOB tablespaces - LOB1, LOB2, LOB2, LOB4 
+
+
+Total Space Re-Claimed = 2.4 TB
+
+( 3430196[MB] - 889476[MB] = 2540720[MB] ~ 2481[GB] ~ 2.4[TB] )
+
+
+
+Latest Stats:
+Total Size Present = 4 TB
+Database Space Used = 900GB
+
+==============================================
+
+
+Post HC - All URL's are working fine
+
+
+==============================================
+

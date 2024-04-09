@@ -1,0 +1,33 @@
+ALYAMOMPRD
+
+Path = /home/oracle/dbscripts
+
+sqltext.sql	==>	Display SQL TEXT for a given SQL ID
+
+pdb.sql	==>	Prompt to sets the PDB session
+
+locks.sql	==>	Displays database locks 
+
+kill.sql	==>	To kill a database session
+
+invalids.sql	==>	Displays Invalids present in database
+
+indexstatus.sql	==>	Displays UNUSABLE indexes.
+
+active.sql	==>	Displays ACTIVE sessions
+
+longops.sql	==>	Displays long running SQL operations
+
+activegg.sql	==>	Displays Golden Gate transactions
+
+tbs.sql	==>	Displays Tablespace Usage
+
+explain_plan_cursor.sql	==>	Displays EXPLAIN PLAN for a SQL ID at Cursor level.
+
+explain_plan_awr.sql	==>	Displays EXPLAIN PLAN for a SQL ID at AWR level.
+
+sqltune.sql	==>	Displays PHV's for a given SQL ID with detailed analysis
+
+tuningtask.txt	==>	For running a SQL Tuning Advisor for a give SQL ID
+
+phv.sql	==> Gather details of the SQL ID

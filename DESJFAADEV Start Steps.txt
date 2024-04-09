@@ -1,0 +1,68 @@
+1.Startup database
+Connect to 10.218.162.130 (or) 10.218.162.131 as oracle user
+set the environment to CDBDEV by running . CDBDEV.env
+
+SQL> show pdbs
+SQL> alter pluggable database PFAADEV open instances=all;
+SQL> show pdbs
+
+2)Start ODI agent 10.218.163.81
+cd /u01/ofsaa/shared/user_projects/domains/odi_domain/bin
+nohup ./startNodeManager.sh &
+nohup ./agent.sh -NAME=OracleDIAgent1 >>Agent.out&
+
+3)Start OFSAA App & Web Services (in sequence)
+
+3.1)Connect to 10.218.163.81
+cd $FIC_APP_HOME/common/FICServer/bin/
+nohup ./startofsaai.sh &
+
+3.2)Connect to 10.218.163.17
+cd /u01/ofsaa/shared/user_projects/domains/ofsaa_domain/bin
+nohup ./startWebLogic.sh >Admin.out
+nohup ./startNodeManager.sh > NM.out &
+
+Login to Weblogic console http://10.218.163.17:5021/console  >>Start Managed server
+
+##Start OHS
+cd /u01/ofsaa/shared/user_projects/domains/ohs_domain/bin
+nohup ./startNodeManager.sh > NM.out &
+./startComponent.sh desjfaadevapp01
+
+
+3.3)Start remaining OFSAA services @ 10.218.163.81
+cd $FIC_APP_HOME/icc/bin/
+nohup ./iccserver.sh &
+
+cd $FIC_DB_HOME/bin/
+nohup ./agentstartup.sh &
+
+cd $FIC_DB_HOME/bin/
+nohup ./StartDIHWS.sh &
+
+ 
+Check each nohup.out file
+
+/u02/app/oracle/diag/rdbms/cdbdev/CDBDEV1/trace
+
+888-294-6804
+
+Hi Lakshmi,
+Daniel reached out regarding ODI issue on DESJFAADEV.
+
+ODI-1590: The execution of the script failed. 
+Caused By: javax.script.ScriptException: Exception: Environment check failed with-     DIH0014 - Invalid ORACLE_HOME path specified in Settings
+in <script> at line number 23
+
+This issue may be caused by patching activities that happened over the weeked.
+I restrted all services on DESJFAADEV and askeed him to validate but didn't respond yet.
+
+11:15-15:15 work
+15:15-15:45 meal
+15:45-19:45 work
+
+DBA To Oracle Cloud DBA with certification [1Z0-1093] 
+Oracle Cloud Infrastructure Architect Job & Certification (1Z0-1072) Program
+
+1Z0-1093 
+1Z0-1072

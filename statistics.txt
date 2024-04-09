@@ -1,0 +1,39 @@
+Begin
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_CREDIT_LINE_MASTER"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"FCT_PARTY_DETAILS"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"FSI_DESJ_TXNS_GROUP_DETAILS"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_SWAPS_CONTRACTS"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_OPTION_CONTRACTS"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_INSTRUMENT_CONTRACT_MASTER"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_CORRESPONDENT_ACCOUNT"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"DIM_INSTRUMENT_CONTRACT"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_IRC_RATE_HIST"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"FSI_D_BORROWINGS"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_MITIGANTS_POOL_MAP"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"FCT_ACCOUNT_MITIGANT_MAP"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"STG_CREDIT_PARTCPN_DETAILS"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+
+dbms_stats.gather_table_stats(OWNNAME=>'ATOMIC', TABNAME=>'"FCT_INSTRUMENT_RATING_DETAILS"', estimate_percent =>0, granularity => 'GLOBAL', partname => '', cascade =>true, degree => 16, method_opt=> 'FOR ALL COLUMNS SIZE 1');
+end;
+
+
+SELECT s1.username || '@' || s1.machine
+|| ' ( SID=' || s1.sid || ' ) is blocking '|| s2.username || '@' || s2.machine || ' ( SID=' || s2.sid || ' ) ' AS blocking_status
+FROM gv$lock l1, gv$session s1, gv$lock l2, gv$session s2
+WHERE s1.sid=l1.sid AND s2.sid=l2.sid
+AND l1.BLOCK=1 
+AND l2.request > 0
+AND l1.id1 = l2.id1
+AND l1.id2 = l2.id2;

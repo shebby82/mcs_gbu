@@ -1,0 +1,14 @@
+--desjfaaprd
+SELECT
+'ALTER SYSTEM KILL SESSION '''||sid||','||serial#||',@'||gv.inst_id||''';' kill_cmd_ora
+FROM gv$session gv 
+LEFT OUTER JOIN gv$sql gs ON ( gv.inst_id          = gs.inst_id 
+                                AND gv.sql_id           = gs.sql_id 
+                                AND gv.sql_address      = gs.address
+                                AND gv.sqL_child_number = gs.child_number)
+WHERE gv.program like '%runProcedure%'
+AND gv.status IN( 'ACTIVE')
+AND gv.last_call_et > 4000
+;
+
+SELECT ‘alter system kill session ‘’'|| SID|| ‘,’|| SERIAL#|| ‘,@‘|| inst_id|| ‘’' immediate ;'

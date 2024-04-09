@@ -1,0 +1,589 @@
+SID: DESJFUBDE1
+=================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 PELCMDE1                       READ WRITE NO
+         4 POBCLDE1                       READ WRITE NO
+         5 PFCUBDE1                       READ WRITE NO
+         6 POBTMDE1                       READ WRITE NO
+         7 POBAPDE1                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: PELCMDE1
+old   1: alter session set container=&name
+new   1: alter session set container=PELCMDE1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+ELCMDEV                        YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBCLDE1
+old   1: alter session set container=&name
+new   1: alter session set container=POBCLDE1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBCLDEV                        YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBCLDE1
+old   1: alter session set container=&name
+new   1: alter session set container=POBCLDE1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBCLDEV                        YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBCLDE1
+old   1: alter session set container=&name
+new   1: alter session set container=POBCLDE1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBCLDEV                        YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: PFCUBDE1
+old   1: alter session set container=&name
+new   1: alter session set container=PFCUBDE1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+FCUBSDEV                       YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TBS_OBDX_DESJ_B1A1             YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+8 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBTMDE1
+old   1: alter session set container=&name
+new   1: alter session set container=POBTMDE1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBTMFDEV                       YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBAPDE1
+old   1: alter session set container=&name
+new   1: alter session set container=POBAPDE1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBDX_AUDIT_DIGX_DEJS           YES ONLINE
+OBDX_DIGX_DEJS                 YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+8 rows selected.
+
+SID: DESJFUBDE2
+================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 PELCMDE2                       READ WRITE NO
+         4 POBTRDE2                       READ WRITE NO
+         5 PFUBSDE2                       READ WRITE NO
+         6 POBCLDE2                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: PELCMDE2
+old   1: alter session set container=&name
+new   1: alter session set container=PELCMDE2
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+ELCMFUNC                       YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBTRDE2
+old   1: alter session set container=&name
+new   1: alter session set container=POBTRDE2
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBTMFFUNC                      YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: PFUBSDE2
+old   1: alter session set container=&name
+new   1: alter session set container=PFUBSDE2
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+FCUBSFUNC                      YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBCLDE2
+old   1: alter session set container=&name
+new   1: alter session set container=POBCLDE2
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBCLFUNC                       YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+ 
+SID:DESJFUBTS1
+===============
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 PFCUBTS1                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: PFCUBTS1
+old   1: alter session set container=&name
+new   1: alter session set container=PFCUBTS1
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+FCUBSCERTIF                    YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SID:DESJFUBTS2
+================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 POBTMTS2                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: POBTMTS2
+old   1: alter session set container=&name
+new   1: alter session set container=POBTMTS2
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBTMFCERTIF                    YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SID: DESJFUBTS3
+================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 PELCMTS3                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: PELCMTS3
+old   1: alter session set container=&name
+new   1: alter session set container=PELCMTS3
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+ELCMCERTIF                     YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+
+SID:DESJFUBTS4
+================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 POBCLTS4                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: POBCLTS4
+old   1: alter session set container=&name
+new   1: alter session set container=POBCLTS4
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBCLCERTIF                     YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SID: DESJFUBTS5
+=====================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 PELCMTS5                       READ WRITE NO
+         4 POBCLTS5                       READ WRITE NO
+         5 PFCUBTS5                       READ WRITE NO
+         6 POBTMTS5                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: PELCMTS5
+old   1: alter session set container=&name
+new   1: alter session set container=PELCMTS5
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+SYSTEM                         YES ONLINE
+SYSAUX                         YES ONLINE
+UNDOTBS1                       YES ONLINE
+TEMP                           YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+6 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBCLTS5
+old   1: alter session set container=&name
+new   1: alter session set container=POBCLTS5
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+SYSTEM                         YES ONLINE
+SYSAUX                         YES ONLINE
+UNDOTBS1                       YES ONLINE
+TEMP                           YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+6 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: PFCUBTS5
+old   1: alter session set container=&name
+new   1: alter session set container=PFCUBTS5
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+SYSTEM                         YES ONLINE
+SYSAUX                         YES ONLINE
+UNDOTBS1                       YES ONLINE
+TEMP                           YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+6 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: POBTMTS5
+old   1: alter session set container=&name
+new   1: alter session set container=POBTMTS5
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+SYSTEM                         YES ONLINE
+SYSAUX                         YES ONLINE
+UNDOTBS1                       YES ONLINE
+TEMP                           YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+6 rows selected.
+
+SID:DESJFUBTST
+==================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 POBCLTST                       READ WRITE NO
+         4 PELCMTST                       READ WRITE NO
+         5 PFCUBTST                       READ WRITE NO
+         6 POBTMTST                       READ WRITE NO
+SQL>  alter session set container=&name;
+Enter value for name: POBCLTST
+old   1:  alter session set container=&name
+new   1:  alter session set container=POBCLTST
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBCLDEV                        YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL> alter session set container=&name;
+Enter value for name: PELCMTST
+old   1: alter session set container=&name
+new   1: alter session set container=PELCMTST
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+ELCMDEV                        YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SQL>  alter session set container=&name;
+Enter value for name: PFCUBTST
+old   1:  alter session set container=&name
+new   1:  alter session set container=PFCUBTST
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+FCUBSDEV                       YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+SQL>  alter session set container=&name;
+Enter value for name: POBTMTST
+old   1:  alter session set container=&name
+new   1:  alter session set container=POBTMTST
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+OBTMF                          YES ONLINE
+SYSAUX                         YES ONLINE
+SYSTEM                         YES ONLINE
+TEMP                           YES ONLINE
+UNDOTBS1                       YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+7 rows selected.
+
+SID: DESJFUBDE3
+==================
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 PFCUBDE3                       READ WRITE NO
+SQL> alter session set container=&name;
+Enter value for name: PFCUBDE3
+old   1: alter session set container=&name
+new   1: alter session set container=PFCUBDE3
+
+Session altered.
+
+SQL> SELECT tablespace_name,encrypted,status FROM dba_tablespaces;
+
+TABLESPACE_NAME                ENC STATUS
+------------------------------ --- ---------
+SYSTEM                         YES ONLINE
+SYSAUX                         YES ONLINE
+UNDOTBS1                       YES ONLINE
+TEMP                           YES ONLINE
+UNDO_2                         YES ONLINE
+USERS                          YES ONLINE
+
+6 rows selected.
+
+
+
+
