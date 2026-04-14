@@ -1,0 +1,445 @@
+Connected to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.24.0.0.0
+
+SQL> @show_database
+
+Session altered.
+
+
+NAME      DB_UNIQUE_NAME            OPEN_MODE    DATABASE_ROLE                            RESETLOGS_TIME             DBID
+--------- ------------------------- ------------ ---------------------------------------- -------------------- ----------
+CDBFCPR1  CDBFCPR1_w5h_yyz (4)      READ ONLY WI PHYSICAL STANDBY [APPLYING_LOG (2)]      27-JAN-2025 15:08:19 1360426551
+                                    TH APPLY
+
+
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 PFCUBPR1                       READ ONLY  NO
+SQL> set lines 120 pages 99
+SQL> alter session set nls_date_format='YYYY/MM/DD HH24:MI:SS';
+
+Session altered.
+
+SQL> select START_TIME, ITEM, SOFAR, UNITS from gv$recovery_progress;
+
+START_TIME          ITEM                                  SOFAR UNITS
+------------------- -------------------------------- ---------- --------------------------------
+2025/02/23 10:52:19 Log Files                              1479 Files
+2025/02/23 10:52:19 Active Apply Rate                      1193 KB/sec
+2025/02/23 10:52:19 Average Apply Rate                      248 KB/sec
+2025/02/23 10:52:19 Maximum Apply Rate                    32880 KB/sec
+2025/02/23 10:52:19 Redo Applied                          63139 Megabytes
+2025/02/23 10:52:19 Recovery ID                               0 RCVID
+2025/02/23 10:52:19 Last Applied Redo                         0 SCN+Time
+2025/02/23 10:52:19 Active Time                           62770 Seconds
+2025/02/23 10:52:19 Apply Time per Log                       42 Seconds
+2025/02/23 10:52:19 Checkpoint Time per Log                   0 Seconds
+2025/02/23 10:52:19 Elapsed Time                         260050 Seconds
+2025/02/23 10:52:19 Standby Apply Lag                         2 Seconds
+
+12 rows selected.
+
+SQL> select name,value,time_computed,datum_time from v$dataguard_stats where name=’%lag’;
+select name,value,time_computed,datum_time from v$dataguard_stats where name=’%lag’
+                                                                                      *
+ERROR at line 1:
+ORA-00911: invalid character
+
+
+SQL> select name,value,time_computed,datum_time from v$dataguard_stats where name='lag';
+
+no rows selected
+
+SQL> col NAME format a10
+SQL> select NAME,TIME,UNIT,COUNT,LAST_TIME_UPDATED from V$STANDBY_EVENT_HISTOGRAM where name like '%lag' and count >0 order by LAST_TIME_UPDATED;
+
+NAME             TIME UNIT                  COUNT LAST_TIME_UPDATED
+---------- ---------- ---------------- ---------- --------------------
+apply lag          17 minutes                 571 02/22/2025 07:25:04
+apply lag          18 minutes                 510 02/22/2025 07:26:04
+apply lag          19 minutes                 390 02/22/2025 07:27:04
+apply lag          20 minutes                 422 02/22/2025 07:28:04
+apply lag          21 minutes                 427 02/22/2025 07:29:04
+apply lag          22 minutes                 315 02/22/2025 07:30:11
+apply lag          23 minutes                 250 02/22/2025 07:31:11
+apply lag          24 minutes                 166 02/22/2025 07:32:11
+apply lag          25 minutes                 131 02/22/2025 07:33:11
+apply lag          26 minutes                 145 02/22/2025 07:34:11
+apply lag          27 minutes                 133 02/22/2025 07:35:10
+apply lag          28 minutes                 129 02/22/2025 07:36:11
+apply lag          29 minutes                  98 02/22/2025 07:37:12
+apply lag          30 minutes                  60 02/22/2025 07:38:12
+apply lag          31 minutes                  63 02/22/2025 07:40:38
+apply lag          32 minutes                 143 02/22/2025 07:41:38
+apply lag          33 minutes                  60 02/22/2025 07:42:38
+apply lag          34 minutes                  60 02/22/2025 07:43:38
+apply lag          35 minutes                  60 02/22/2025 07:44:38
+apply lag          36 minutes                  60 02/22/2025 07:45:38
+apply lag          37 minutes                  84 02/22/2025 07:47:03
+apply lag          38 minutes                 113 02/22/2025 08:25:08
+apply lag          39 minutes                 296 02/22/2025 08:45:03
+apply lag          40 minutes                 368 02/22/2025 08:46:03
+apply lag          41 minutes                 338 02/22/2025 08:47:03
+apply lag          43 minutes                 293 02/22/2025 08:49:03
+apply lag          45 minutes                 360 02/22/2025 09:02:28
+apply lag          47 minutes                 352 02/22/2025 09:05:33
+apply lag          48 minutes                 297 02/22/2025 10:30:03
+apply lag          49 minutes                 281 02/22/2025 10:31:04
+apply lag          51 minutes                 237 02/22/2025 10:33:04
+apply lag          52 minutes                 266 02/22/2025 10:34:03
+apply lag          53 minutes                 275 02/22/2025 10:35:02
+apply lag          54 minutes                 276 02/22/2025 10:36:03
+apply lag          56 minutes                 390 02/22/2025 10:38:03
+apply lag          57 minutes                 442 02/22/2025 10:42:09
+apply lag          58 minutes                 359 02/22/2025 10:43:09
+apply lag           2 hours                  3772 02/22/2025 10:49:38
+apply lag           1 hours                   299 02/22/2025 10:49:39
+apply lag          59 minutes                 366 02/22/2025 10:49:40
+apply lag          55 minutes                 328 02/22/2025 10:49:41
+apply lag          50 minutes                 277 02/22/2025 10:49:42
+apply lag          46 minutes                 337 02/22/2025 10:49:43
+apply lag          44 minutes                 332 02/22/2025 10:49:44
+apply lag          42 minutes                 292 02/22/2025 10:49:45
+apply lag           4 minutes                 462 02/22/2025 10:54:39
+apply lag           5 minutes                 577 02/22/2025 10:55:38
+apply lag           6 minutes                 576 02/22/2025 10:56:39
+apply lag           7 minutes                 589 02/22/2025 10:57:39
+apply lag           8 minutes                 639 02/22/2025 10:58:38
+apply lag           9 minutes                 662 02/22/2025 10:59:38
+apply lag          10 minutes                 653 02/22/2025 11:00:38
+apply lag          11 minutes                 765 02/22/2025 11:01:38
+apply lag          12 minutes                 754 02/22/2025 11:02:38
+apply lag          13 minutes                 751 02/22/2025 11:03:39
+apply lag          14 minutes                 809 02/22/2025 11:04:38
+apply lag          15 minutes                 762 02/22/2025 11:05:39
+apply lag          16 minutes                 650 02/22/2025 11:06:19
+apply lag          13 seconds                  14 02/23/2025 10:49:47
+apply lag          14 seconds                  16 02/23/2025 10:49:48
+apply lag          16 seconds                  13 02/23/2025 10:49:50
+apply lag          17 seconds                  12 02/23/2025 10:49:51
+apply lag          18 seconds                  16 02/23/2025 10:49:52
+apply lag          19 seconds                  16 02/23/2025 10:49:53
+apply lag          20 seconds                  15 02/23/2025 10:49:54
+apply lag          21 seconds                  13 02/23/2025 10:49:55
+apply lag          22 seconds                  16 02/23/2025 10:49:56
+apply lag          23 seconds                  13 02/23/2025 10:49:57
+apply lag          24 seconds                  15 02/23/2025 10:49:58
+apply lag          25 seconds                  13 02/23/2025 10:49:59
+apply lag          26 seconds                  14 02/23/2025 10:50:00
+apply lag          27 seconds                  12 02/23/2025 10:50:01
+apply lag          28 seconds                  15 02/23/2025 10:50:02
+apply lag          29 seconds                  12 02/23/2025 10:50:03
+apply lag          30 seconds                  15 02/23/2025 10:50:04
+apply lag          31 seconds                  13 02/23/2025 10:50:05
+apply lag          32 seconds                  15 02/23/2025 10:50:06
+apply lag          33 seconds                  11 02/23/2025 10:50:07
+apply lag          34 seconds                  12 02/23/2025 10:50:08
+apply lag          35 seconds                   8 02/23/2025 10:50:09
+apply lag          36 seconds                   9 02/23/2025 10:50:10
+apply lag          37 seconds                  12 02/23/2025 10:50:11
+apply lag          38 seconds                  11 02/23/2025 10:50:12
+apply lag          39 seconds                  10 02/23/2025 10:50:13
+apply lag          40 seconds                   9 02/23/2025 10:50:14
+apply lag          41 seconds                   9 02/23/2025 10:50:15
+apply lag          42 seconds                  10 02/23/2025 10:50:16
+apply lag          43 seconds                  12 02/23/2025 10:50:17
+apply lag          44 seconds                  12 02/23/2025 10:50:18
+apply lag          45 seconds                  11 02/23/2025 10:50:19
+apply lag          46 seconds                  14 02/23/2025 10:50:20
+apply lag          47 seconds                  11 02/23/2025 10:50:21
+apply lag          48 seconds                  12 02/23/2025 10:50:22
+apply lag          49 seconds                  13 02/23/2025 10:50:23
+apply lag          50 seconds                  12 02/23/2025 10:50:24
+apply lag          51 seconds                  10 02/23/2025 10:50:25
+
+NAME             TIME UNIT                  COUNT LAST_TIME_UPDATED
+---------- ---------- ---------------- ---------- --------------------
+apply lag          52 seconds                  10 02/23/2025 10:50:26
+apply lag          53 seconds                  10 02/23/2025 10:50:27
+apply lag          54 seconds                  12 02/23/2025 10:50:28
+apply lag          55 seconds                  11 02/23/2025 10:50:29
+apply lag          56 seconds                  10 02/23/2025 10:50:30
+apply lag          57 seconds                  12 02/23/2025 10:50:31
+apply lag          58 seconds                  10 02/23/2025 10:50:32
+apply lag          59 seconds                   9 02/23/2025 10:50:33
+apply lag           3 minutes                 469 02/23/2025 10:52:21
+apply lag           2 minutes                 569 02/23/2025 10:52:23
+apply lag           7 seconds                  29 02/25/2025 16:29:06
+apply lag           8 seconds                  30 02/25/2025 16:29:09
+apply lag           9 seconds                  22 02/25/2025 16:29:10
+apply lag          10 seconds                  20 02/25/2025 16:29:11
+apply lag          11 seconds                  18 02/25/2025 16:29:12
+apply lag          12 seconds                  18 02/25/2025 16:29:16
+apply lag          15 seconds                  15 02/25/2025 16:29:18
+apply lag           5 seconds                  41 02/25/2025 22:35:42
+apply lag           6 seconds                  29 02/25/2025 22:35:43
+apply lag           4 seconds                2885 02/26/2025 11:02:33
+apply lag           3 seconds               37875 02/26/2025 11:08:14
+apply lag           2 seconds              185051 02/26/2025 11:08:17
+apply lag           1 seconds              323182 02/26/2025 11:08:25
+apply lag           0 seconds              332288 02/26/2025 11:08:26
+
+120 rows selected.
+
+SQL> !
+[oracle@desjexa02pra-vz0py1 sql]$ dgmgrl /
+DGMGRL for Linux: Release 19.0.0.0.0 - Production on Wed Feb 26 11:08:44 2025
+Version 19.24.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Welcome to DGMGRL, type "help" for information.
+Connected to "CDBFCPR1_w5h_yyz"
+Connected as SYSDG.
+DGMGRL> show configuration
+
+Configuration - broker_config
+
+  Protection Mode: MaxPerformance
+  Members:
+  cdbfcpr1_n9w_yul - Primary database
+    cdbfcpr1_w5h_yyz - Physical standby database
+    dg2366up         - Physical standby database
+    dg3366up         - Physical standby database
+    dg4366up         - Physical standby database
+    dg1366up         - Physical standby database
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+SUCCESS   (status updated 21 seconds ago)
+
+DGMGRL> show database verbose cdbfcpr1_n9w_yul
+
+Database - cdbfcpr1_n9w_yul
+
+  Role:               PRIMARY
+  Intended State:     TRANSPORT-ON
+  Instance(s):
+    CDBFCPR11
+    CDBFCPR12
+    CDBFCPR13
+    CDBFCPR14
+
+  Properties:
+    DGConnectIdentifier             = 'CDBFCPR1_PRIM'
+    ObserverConnectIdentifier       = ''
+    FastStartFailoverTarget         = ''
+    PreferredObserverHosts          = ''
+    LogShipping                     = 'ON'
+    RedoRoutes                      = ''
+    LogXptMode                      = 'ASYNC'
+    DelayMins                       = '0'
+    Binding                         = 'optional'
+    MaxFailure                      = '0'
+    ReopenSecs                      = '300'
+    NetTimeout                      = '30'
+    RedoCompression                 = 'DISABLE'
+    PreferredApplyInstance          = ''
+    ApplyInstanceTimeout            = '0'
+    ApplyLagThreshold               = '30'
+    TransportLagThreshold           = '30'
+    TransportDisconnectedThreshold  = '30'
+    ApplyParallel                   = 'AUTO'
+    ApplyInstances                  = '0'
+    StandbyFileManagement           = ''
+    ArchiveLagTarget                = '0'
+    LogArchiveMaxProcesses          = '0'
+    LogArchiveMinSucceedDest        = '0'
+    DataGuardSyncLatency            = '0'
+    LogArchiveTrace                 = '0'
+    LogArchiveFormat                = ''
+    DbFileNameConvert               = ''
+    LogFileNameConvert              = ''
+    ArchiveLocation                 = ''
+    AlternateLocation               = ''
+    StandbyArchiveLocation          = ''
+    StandbyAlternateLocation        = ''
+    InconsistentProperties          = '(monitor)'
+    InconsistentLogXptProps         = '(monitor)'
+    LogXptStatus                    = '(monitor)'
+    SendQEntries                    = '(monitor)'
+    RecvQEntries                    = '(monitor)'
+    HostName(*)
+    StaticConnectIdentifier(*)
+    TopWaitEvents(*)
+    SidName(*)
+    (*) - Please check specific instance for the property value
+
+  Log file locations(*):
+    (*) - Check specific instance for log file locations.
+
+Database Status:
+SUCCESS
+
+DGMGRL> show database verbose cdbfcpr1_w5h_yyz
+
+Database - cdbfcpr1_w5h_yyz
+
+  Role:               PHYSICAL STANDBY
+  Intended State:     APPLY-ON
+  Transport Lag:      0 seconds (computed 0 seconds ago)
+  Apply Lag:          2 seconds (computed 1 second ago)
+  Average Apply Rate: 248.00 KByte/s
+  Active Apply Rate:  1.09 MByte/s
+  Maximum Apply Rate: 32.11 MByte/s
+  Real Time Query:    ON
+  Instance(s):
+    CDBFCPR11
+    CDBFCPR12 (apply instance)
+    CDBFCPR13
+    CDBFCPR14
+
+  Properties:
+    DGConnectIdentifier             = 'CDBFCPR1_ODR'
+    ObserverConnectIdentifier       = ''
+    FastStartFailoverTarget         = ''
+    PreferredObserverHosts          = ''
+    LogShipping                     = 'ON'
+    RedoRoutes                      = ''
+    LogXptMode                      = 'ASYNC'
+    DelayMins                       = '0'
+    Binding                         = 'optional'
+    MaxFailure                      = '0'
+    ReopenSecs                      = '300'
+    NetTimeout                      = '30'
+    RedoCompression                 = 'DISABLE'
+    PreferredApplyInstance          = ''
+    ApplyInstanceTimeout            = '0'
+    ApplyLagThreshold               = '30'
+    TransportLagThreshold           = '30'
+    TransportDisconnectedThreshold  = '30'
+    ApplyParallel                   = 'AUTO'
+    ApplyInstances                  = '0'
+    StandbyFileManagement           = ''
+    ArchiveLagTarget                = '0'
+    LogArchiveMaxProcesses          = '0'
+    LogArchiveMinSucceedDest        = '0'
+    DataGuardSyncLatency            = '0'
+    LogArchiveTrace                 = '0'
+    LogArchiveFormat                = ''
+    DbFileNameConvert               = ''
+    LogFileNameConvert              = ''
+    ArchiveLocation                 = ''
+    AlternateLocation               = ''
+    StandbyArchiveLocation          = ''
+    StandbyAlternateLocation        = ''
+    InconsistentProperties          = '(monitor)'
+    InconsistentLogXptProps         = '(monitor)'
+    LogXptStatus                    = '(monitor)'
+    SendQEntries                    = '(monitor)'
+    RecvQEntries                    = '(monitor)'
+    HostName(*)
+    StaticConnectIdentifier(*)
+    TopWaitEvents(*)
+    SidName(*)
+    (*) - Please check specific instance for the property value
+
+  Log file locations(*):
+    (*) - Check specific instance for log file locations.
+
+Database Status:
+SUCCESS
+
+DGMGRL> validate database verbose cdbfcpr1_w5h_yyz
+DGMGRL> validate database verbose cdbfcpr1_w5h_yyz
+
+  Database Role:     Physical standby database
+  Primary Database:  cdbfcpr1_n9w_yul
+
+  Ready for Switchover:  Yes
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    cdbfcpr1_n9w_yul:  On
+    cdbfcpr1_w5h_yyz:  On
+
+  Capacity Information:
+    Database          Instances        Threads
+    cdbfcpr1_n9w_yul  4                4
+    cdbfcpr1_w5h_yyz  4                4
+
+  Managed by Clusterware:
+    cdbfcpr1_n9w_yul:  YES
+    cdbfcpr1_w5h_yyz:  YES
+
+  Temporary Tablespace File Information:
+    cdbfcpr1_n9w_yul TEMP Files:  3
+    cdbfcpr1_w5h_yyz TEMP Files:  3
+
+  Data file Online Move in Progress:
+    cdbfcpr1_n9w_yul:  No
+    cdbfcpr1_w5h_yyz:  No
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        0 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+  Transport-Related Information:
+    Transport On:  Yes
+    Gap Status:    No Gap
+    Transport Lag:  0 seconds (computed 0 seconds ago)
+    Transport Status:  Success
+
+  Log Files Cleared:
+    cdbfcpr1_n9w_yul Standby Redo Log Files:  Cleared
+    cdbfcpr1_w5h_yyz Online Redo Log Files:   Cleared
+    cdbfcpr1_w5h_yyz Standby Redo Log Files:  Available
+
+  Current Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (cdbfcpr1_n9w_yul)      (cdbfcpr1_w5h_yyz)
+    1         4                       5                       Sufficient SRLs
+    2         4                       5                       Sufficient SRLs
+    3         4                       5                       Sufficient SRLs
+    4         4                       5                       Sufficient SRLs
+
+  Future Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (cdbfcpr1_w5h_yyz)      (cdbfcpr1_n9w_yul)
+    1         4                       5                       Sufficient SRLs
+    2         4                       5                       Sufficient SRLs
+    3         4                       5                       Sufficient SRLs
+    4         4                       5                       Sufficient SRLs
+
+  Current Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (cdbfcpr1_n9w_yul)        (cdbfcpr1_w5h_yyz)
+    1          4000 MBytes               4000 MBytes
+    2          4000 MBytes               4000 MBytes
+    3          4000 MBytes               4000 MBytes
+    4          4000 MBytes               4000 MBytes
+
+  Future Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (cdbfcpr1_w5h_yyz)        (cdbfcpr1_n9w_yul)
+    1          4000 MBytes               4000 MBytes
+    2          4000 MBytes               4000 MBytes
+    3          4000 MBytes               4000 MBytes
+    4          4000 MBytes               4000 MBytes
+
+  Apply-Related Property Settings:
+    Property                        cdbfcpr1_n9w_yul Value   cdbfcpr1_w5h_yyz Value
+    DelayMins                       0                        0
+    ApplyParallel                   AUTO                     AUTO
+    ApplyInstances                  0                        0
+
+  Transport-Related Property Settings:
+    Property                        cdbfcpr1_n9w_yul Value   cdbfcpr1_w5h_yyz Value
+    LogShipping                     ON                       ON
+    LogXptMode                      ASYNC                    ASYNC
+    Dependency                      <empty>                  <empty>
+    DelayMins                       0                        0
+    Binding                         optional                 optional
+    MaxFailure                      0                        0
+    ReopenSecs                      300                      300
+    NetTimeout                      30                       30
+    RedoCompression                 DISABLE                  DISABLE
+
+DGMGRL>

@@ -1,0 +1,103 @@
+Password: bHg7_DE3
+
+FCUBS121@PMUFG0H0
+
+sql_12122023.sql
+
+lase positive
+
+
+Mufgfubprd & uat
+SR 3-36722747081: MT103 failed with error: Failed to update all tags in the message(FT-MTUP020)
+RFC 3-GWCACPJ: Restart DB server
+Troubleshooting the issue and executed the RFC to restart services
+Duration 4 hours
+
+GBU Stop/Start RFCs
+DEV: Stop/Start
+3-GUI4GTX MCKCIDMDE1
+3-GUI4GU2 MCKCSOADE1
+3-GUIE7QP MCKCDMCDEV
+3-GUI2I6V  MCKCLSHDEV
+3-GUI2I70 MCKCTMSDEV
+3-GUI2I74 MCKCDMWDEV
+
+TEST: Stop/Start
+3-GUI2I8C MCKCLSHTST
+3-GUI2I8G  MCKCIDMTS1
+3-GD5GPQF MCKCSOATS1
+3-GUIDN83  MCKCDMCTST
+3-GUIIX1Z MCKCTMSTST
+3-GCPGS08 MCKCDMWTST
+
+UAT: Stop/Start
+3-GUIGBWN MCKCIDMUA1
+3-GUIGBWS MCKCSOAUA1
+3-GUIGBWW  MCKCDMCUAT
+3-GUIGBXA MCKCTMSUAT
+3-GUIGBXE MCKCLSHUAT
+3-GCPGS0M MCKCDMWUAT
+
+PSUPP: Stop/Start
+3-GUIGBYM MCKCIDMST1
+3-GUIGBYQ  MCKCSOAST1
+3-GUJ6X0R MCKCDMCSTG
+3-GUJ6X0W MCKCTMSSTG
+3-GUJ6X10  MCKCLSHSTG
+3-GCPGS0Q MCKCDMWSTG
+
+
+3-GUI2I8C (PDAMNG GBU Stop/Start RFC for Exa-maintenance May'24 - LSH TEST)
+3-GUIDN83 (Start/Stop Demarc DB's - Demarc TEST - May'24)
+
+
+
+RFC 3-GXBO6P1 - MCKCSASDEV ---> 
+RFC 3-GXBO6P6 - MCKCSASPRD
+
+
+***********************
+RFC 3-GXBO6P1 (To install GitHub in SAS DEV)
+
+Tenancy Name	mckc01
+Tenancy OCID	ocid1.tenancy.oc1..aaaaaaaadmbwteunj7ny3wcfriismtxmggoerfi56z6nx45xdzjxse3ryuka
+Active Regions	us-ashburn-1;us-phoenix-1
+
+Host details:
+-------------
+Internal hostname:
+omcscabjgxrcod.netsadlez.vcnoanaq.oraclevcn.com
+
+External hostname:
+omcscabjgxrcod.opc.oracleoutsourcing.com
+
+Customer to Install GitHub in MCKCSASDEV. Please update action plan to show the customer before start installation.
+
+Customer also wants to confirm that this will be done as part of standard deployment and doesn’t require any exceptions.
+
+Will schedule installation date once customer view and approve action plan (installation steps)
+
+Issue MCSCLOUDSA-6496 - Install GitHub in MCKCSASDEV (RFC 3-GXBO6P1) has been successfully created.
+
+************************
+RFC 3-GXBO6P6 (To install GitHub in SAS PROD)
+
+Tenancy Name	mckc01
+Tenancy OCID	ocid1.tenancy.oc1..aaaaaaaadmbwteunj7ny3wcfriismtxmggoerfi56z6nx45xdzjxse3ryuka
+Active Regions	us-ashburn-1;us-phoenix-1
+
+Host details:
+-------------
+External hostname
+omcscablumaiaa.opc.oracleoutsourcing.com
+
+Internal hostname
+omcscablumaiaa.netzmkcta.vcnoanaq.oraclevcn.com
+
+Customer to Install GitHub in MCKCSASDEV. Please update action plan to show the customer before start installation.
+
+Customer also wants to confirm that this will be done as part of standard deployment and doesn’t require any exceptions.
+
+Will schedule installation date once customer view and approve action plan (installation steps)
+
+Issue MCSCLOUDSA-6497 - Install GitHub in MCKCSASPRD (3-GXBO6P6) has been successfully created.

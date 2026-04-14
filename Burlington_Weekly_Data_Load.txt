@@ -1,0 +1,37 @@
+FYI
+
+Login to MT Server:  vmrodbcfy002.oracleoutsourcing.com
+
+-bash-4.1$cd /pbcfy4/ias/logs/automation
+
+-bash-4.1$ cd /pbcfy4/ias/logs/automation
+-bash-4.1$ ls -ltr|tail
+weekly.load.202405191925.log
+
+Heath check :-
+ cd /pbcfy4/ias/integration/tools
+ -bash-4.1$ ./priceCheck.sh
+2024.05.20 18:05:35 Successfully connected to pbcfy4 DB instance
+/pbcfy4/ias/integration/tools/commonUtils.py:4: DeprecationWarning: the sha module is deprecated; use the hashlib module instead
+  import configVariables, logger, sha
+2024.05.20 18:05:35 ADMIN server running on vmrodbcfy002.oracleoutsourcing.com
+/pbcfy4/ias/integration/tools/commonUtils.py:4: DeprecationWarning: the sha module is deprecated; use the hashlib module instead
+  import configVariables, logger, sha
+2024.05.20 18:05:35 P4PGUI server running on vmrodbcfy002.oracleoutsourcing.com
+/pbcfy4/ias/integration/tools/commonUtils.py:4: DeprecationWarning: the sha module is deprecated; use the hashlib module instead
+  import configVariables, logger, sha
+2024.05.20 18:05:35 P4PGUI server running on vmrodbcfy003.oracleoutsourcing.com
+/pbcfy4/ias/integration/tools/commonUtils.py:4: DeprecationWarning: the sha module is deprecated; use the hashlib module instead
+  import configVariables, logger, sha
+2024.05.20 18:05:35 P4PGUI server running on vmrodbcfy004.oracleoutsourcing.com
+/pbcfy4/ias/integration/tools/commonUtils.py:4: DeprecationWarning: the sha module is deprecated; use the hashlib module instead
+  import configVariables, logger, sha
+2024.05.20 18:05:35 P4PGUI server running on vmrodbcfy005.oracleoutsourcing.com
+-bash-4.1$
+
+
+Shabani B
+  7:16 PM
+thanks so much
+7:16
+how about shoe? same procedure?

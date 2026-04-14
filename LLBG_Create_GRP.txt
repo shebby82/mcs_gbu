@@ -1,0 +1,51 @@
+
+
+RE: 4-B000GLX_FSDF DE5 GRP --need to update AP and release.
+
+XFR : 4-B000FX9 - LLBGFAADE5- GRP
+
+
+**************************************************************************
+
+Description : Action Plan
+Comment : - check CRS
+
+Please take the GRP of OFSAA database
+
+login to Hostname1:10.33.24.149
+
+. ./FAADE5.env
+
+set lines 250
+col name for a25
+
+SELECT NAME, SCN, TIME, DATABASE_INCARNATION#, GUARANTEE_FLASHBACK_DATABASE,STORAGE_SIZE FROM GV$RESTORE_POINT;
+
+CREATE RESTORE POINT RFC_4_B000GLX for pluggable database PFAADE5 GUARANTEE FLASHBACK DATABASE;
+
+SELECT NAME, SCN, TIME, DATABASE_INCARNATION#, GUARANTEE_FLASHBACK_DATABASE,STORAGE_SIZE FROM
+GV$RESTORE_POINT;
+
+
+file system backup
+--------------------
+Login to ofsaa host 10.33.24.76
+
+zip contents of “/u01/ofsaa/local/ofsaa8” and “/u01/ofsaa/shared/ftpshare” and place it under
+“/u01/ofsaa/shared/ofsaa_backups/llbgfaade5/file_sys_bkp_24NOV2025"
+
+mkdir -p /u01/ofsaa/shared/ofsaa_backups/llbgfaade5/file_sys_bkp_24NOV2025
+
+cd /u01/ofsaa/local
+
+nohup tar -cvf /u01/ofsaa/shared/ofsaa_backups/llbgfaade5/file_sys_bkp_24NOV2025/4_B000GLX_ofsaa8.tar ofsaa8 > /u01/ofsaa/shared/ofsaa_backups/llbgfaade5/file_sys_bkp_22NOV2025/4_B000FX9_ofsaa8.tar.log &
+
+cd /u01/ofsaa/shared
+
+nohup tar -cvf /u01/ofsaa/shared/ofsaa_backups/llbgfaade5/file_sys_bkp_24NOV2025/4_B000GLX_ofsaa8.tar ftpshare > /u01/ofsaa/shared/ofsaa_backups/llbgfaade5/file_sys_bkp_22NOV2025/4_B000FX9_ftpshare.tar.log &
+
+Update all Logs
+Close CRS
+Relelase RFC
+
+

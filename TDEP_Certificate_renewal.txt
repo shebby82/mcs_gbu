@@ -1,0 +1,43 @@
+certficiate from customer are upload to : https://securesites.oracle.com/TD-Bank-Enterprise-Payments/ path Main Docs >Network >TDEPFAAPAT_06May2024CSR
+
+Please check whether you have access to securesites
+
+This for TEDPFAAPAT
+
+The file name is PAT -AML-CERT-20240528.zip
+
+
+previous 3-FNAGB65 (TDEPFAAPAT certificate renewal)
+meanwhile I will download and place it in interface and provide path
+is that fine ?
+anything is required
+
+
++++++++++++++++++++++++++++++++++++++++++++++++
+weblogic admin console
+weblogic / Password: T_Ah_12_Pu
+
+EDQ URL
+weblogic / Password: T_Ah_12_Pu
+
+
+EM Console
+weblogic /Password: T_Ah_12_Pu
+Password: T_Ah_12_Pu
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+private key
+
+[tdepfaapatapp02@/home/oracle ~] pwd
+/home/oracle
+12:51
+-rw-r--r--.  1 oracle oinstall     1679 May  6 14:44 ep.match.pat.td.com.key
+-rw-r--r--.  1 oracle oinstall     1123 May  6 14:46 ep.match.pat.td.com.csr
+
+
++++++++++++++++++++++++++
+these are command to generate private key file and generate CSR file , these command to be execute on MT host
+openssl genrsa -out ep.match.pat.td.com.key 2048 - generate key  - to generate private key file
+openssl req -new -sha256 -key ep.match.pat.td.com.key -out ep.match.pat.td.com.csr - generate CSR file from private key file

@@ -1,0 +1,394 @@
+4.5) Run Autoconfig :
+=====================
+[oracle@omcscabaomcvjf admin]$ hostname -f;date
+omcscabaomcvjf.netsadlez.vcnoanaq.oraclevcn.com
+Tue Sep 10 21:42:55 GMT 2024
+[oracle@omcscabaomcvjf admin]$ sh adadminsrvctl.sh start
+
+You are running adadminsrvctl.sh version 120.10.12020000.11
+
+Enter the WebLogic Admin password:
+Enter the APPS Schema password:
+Starting WLS Admin Server...
+Refer /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/logs/appl/admin/log/adadminsrvctl.txt for details
+
+AdminServer logs are located at /u01/install/APPS/fs2/FMW_Home/user_projects/domains/EBS_domain/servers/AdminServer/logs
+
+adadminsrvctl.sh: exiting with status 0
+
+adadminsrvctl.sh: check the logfile /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/logs/appl/admin/log/adadminsrvctl.txt for more information ...
+
+[oracle@omcscabaomcvjf admin]$ sh adadminsrvctl.sh status
+
+You are running adadminsrvctl.sh version 120.10.12020000.11
+
+Enter the WebLogic Admin password:
+Enter the APPS Schema password:
+
+ The AdminServer is running
+
+AdminServer logs are located at /u01/install/APPS/fs2/FMW_Home/user_projects/domains/EBS_domain/servers/AdminServer/logs
+
+adadminsrvctl.sh: exiting with status 0
+
+adadminsrvctl.sh: check the logfile /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/logs/appl/admin/log/adadminsrvctl.txt for more information ...
+
+[oracle@omcscabaomcvjf admin]$
+
+[oracle@omcscabaomcvjf admin]$ perl $FND_TOP/patch/115/bin/txkManageDBConnectionPool.pl
+Please select from list of valid options
+        updateDSPassword - Update WebLogic Datasource Password
+        updateDSJdbcUrl  - Update WebLogic Datasource Connection String
+Enter Your Choice : updateDSPassword
+Enter the full path of Applications Context File [DEFAULT - /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml]:
+Enter weblogic admin server password:
+Enter the APPS user password:
+
+---------------------------------------------
+Performing Steps for option=updateDSPassword
+---------------------------------------------
+
+Updating WLS DataSource Password
+--------------------------------
+
+Initializing WebLogic Scripting Tool (WLST) ...
+
+Welcome to WebLogic Server Administration Scripting Shell
+
+Type help() for help on available commands
+
+Connecting to t3://omcscabaomcvjf.netsadlez.vcnoanaq.oraclevcn.com:7002 with userid weblogic ...
+Successfully connected to Admin Server 'AdminServer' that belongs to domain 'EBS_domain'.
+
+Warning: An insecure protocol was used to connect to the
+server. To ensure on-the-wire security, the SSL port or
+Admin port should be used instead.
+
+Domain Update successful
+------------------------
+
+[oracle@omcscabaomcvjf admin]$ sh adadminsrvctl.sh stop
+
+You are running adadminsrvctl.sh version 120.10.12020000.11
+
+Enter the WebLogic Admin password:
+Enter the APPS Schema password:
+Stopping WLS Admin Server...
+Refer /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/logs/appl/admin/log/adadminsrvctl.txt for details
+
+AdminServer logs are located at /u01/install/APPS/fs2/FMW_Home/user_projects/domains/EBS_domain/servers/AdminServer/logs
+
+adadminsrvctl.sh: exiting with status 0
+
+adadminsrvctl.sh: check the logfile /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/logs/appl/admin/log/adadminsrvctl.txt for more information ...
+
+[oracle@omcscabaomcvjf admin]$
+
+[oracle@omcscabaomcvjf admin]$ ps fx
+  PID TTY      STAT   TIME COMMAND
+19573 pts/1    S      0:00 -bash
+15317 pts/1    R+     0:00  \_ ps fx
+25985 pts/1    Sl     0:03 /u01/install/APPS/fs2/EBSapps/comn/util/jdk64/jre/bin/java -Djava.security.egd=file
+[oracle@omcscabaomcvjf admin]$
+
+######################DB admin& context file backup##################
+
+--Node1-------
+[oracle@mckcexa02np-nzm1e1 ~]$ cd $TNS_ADMIN
+[oracle@mckcexa02np-nzm1e1 LSHDEV]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_5/network/admin/LSHDEV
+[oracle@mckcexa02np-nzm1e1 LSHDEV]$ ls
+sqlnet.ora                  sqlnet.ora-05042023-013801  sqlnet.ora_3-EWTQCWL  tnsnames.ora_151221
+sqlnet.ora-03072024-022806  sqlnet.ora_3_EQW065X        tnsnames.ora
+[oracle@mckcexa02np-nzm1e1 LSHDEV]$ cd ..
+[oracle@mckcexa02np-nzm1e1 admin]$ ls
+DMCKCI_mckcexa02np-nzm1e1           listener.ora  samples     sqlnet.ora
+DMCKCI_mckcexa02np-nzm1e1_06052023  LSHDEV        shrept.lst  tnsnames.ora
+[oracle@mckcexa02np-nzm1e1 admin]$ cd ..
+[oracle@mckcexa02np-nzm1e1 network]$ ls
+admin  install  jlib  lib  log  mesg  tools  trace
+[oracle@mckcexa02np-nzm1e1 network]$ cp -r admin admin_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e1 network]$ ls -ld admin_3-HFKU0RH
+drwxr-xr-x 6 oracle oinstall 4096 Sep 10 22:12 admin_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e1 appsutil]$ cp DMCKCI1_mckcexa02np-nzm1e1.xml DMCKCI1_mckcexa02np-nzm1e1.xml_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e1 appsutil]$ ls -ld DMCKCI1_mckcexa02np-nzm1e1.xml_3-HFKU0RH
+-rw-r--r-- 1 oracle oinstall 15023 Sep 10 22:28 DMCKCI1_mckcexa02np-nzm1e1.xml_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e1 appsutil]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil
+
+--MT Server------
+[oracle@omcscabaomcvjf ~]$ echo $CONTEXT_FILE
+/u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml
+[oracle@omcscabaomcvjf ~]$ cp /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml_3-HFKU0RH
+
+[oracle@omcscabaomcvjf ~]$ ls -ld /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml_3-HFKU0RH
+-rw-r--r--. 1 oracle oinstall 121068 Sep 10 22:18 /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml_3-HFKU0RH
+
+--Node2----------
+[oracle@mckcexa02np-nzm1e2 ~]$  hostname -f;date
+mckcexa02np-nzm1e2.netmehucp.vcnoanaq.oraclevcn.com
+Tue Sep 10 22:22:59 GMT 2024
+[oracle@mckcexa02np-nzm1e2 ~]$
+[oracle@mckcexa02np-nzm1e2 ~]$ . ./LSHDEV.env
+[oracle@mckcexa02np-nzm1e2 ~]$ cd $TNS_ADMIN
+[oracle@mckcexa02np-nzm1e2 LSHDEV]$ cd ../..
+[oracle@mckcexa02np-nzm1e2 network]$ cp -r admin admin_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e2 network]$ ls -ld admin_3-HFKU0RH
+drwxr-xr-x 6 oracle oinstall 4096 Sep 10 22:23 admin_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e2 network]$
+
+[oracle@mckcexa02np-nzm1e2 appsutil]$ cp DMCKCI_mckcexa02np-nzm1e2.xml DMCKCI_mckcexa02np-nzm1e2.xml_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e2 appsutil]$ ls -ld DMCKCI_mckcexa02np-nzm1e2.xml_3-HFKU0RH
+-rw-r--r-- 1 oracle oinstall 16566 Sep 10 22:26 DMCKCI_mckcexa02np-nzm1e2.xml_3-HFKU0RH
+[oracle@mckcexa02np-nzm1e2 appsutil]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil
+
+################################MT admin& context file backup##########################
+[oracle@omcscabaomcvjf ~]$ cd $TNS_ADMIN
+[oracle@omcscabaomcvjf admin]$ pwd
+/u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/ora/10.1.2/network/admin
+[oracle@omcscabaomcvjf admin]$ cd ..
+[oracle@omcscabaomcvjf network]$ cp -r admin admin_3-HFKU0RH
+[oracle@omcscabaomcvjf network]$ ls -ld admin_3-HFKU0RH
+drwxr-xr-x. 2 oracle oinstall 5 Sep 10 22:32 admin_3-HFKU0RH
+[oracle@omcscabaomcvjf network]$ echo $CONTEXT_FILE
+/u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml
+[oracle@omcscabaomcvjf network]$ cp /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml_3-HFKU0RH
+[oracle@omcscabaomcvjf network]$ ls -ld  /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml_3-HFKU0RH
+-rw-r--r--. 1 oracle oinstall 121068 Sep 10 22:33 /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml_3-HFKU0RH
+[oracle@omcscabaomcvjf network]$
+
+----------------------
+[oracle@omcscabksoridy ~]$ cd $TNS_ADMIN
+[oracle@omcscabksoridy admin]$ pwd
+/u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/ora/10.1.2/network/admin
+[oracle@omcscabksoridy admin]$ cd ..
+[oracle@omcscabksoridy network]$ cp -r admin admin_3-HFKU0RH
+[oracle@omcscabksoridy network]$ ls -ld admin_3-HFKU0RH
+drwxr-xr-x. 2 oracle oinstall 4 Sep 10 22:37 admin_3-HFKU0RH
+[oracle@omcscabksoridy network]$ echo $CONTEXT_FILE
+/u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/appl/admin/DMCKCI_omcscabksoridy.xml
+[oracle@omcscabksoridy network]$ cp /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/appl/admin/DMCKCI_omcscabksoridy.xml /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/appl/admin/DMCKCI_omcscabksoridy.xml_3-HFKU0RH
+[oracle@omcscabksoridy network]$ ls -ld /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/appl/admin/DMCKCI_omcscabksoridy.xml_3-HFKU0RH
+-rw-r--r--. 1 oracle oinstall 122083 Sep 10 22:38 /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/appl/admin/DMCKCI_omcscabksoridy.xml_3-HFKU0RH
+
+
+######################Auto config logs from Both DB nodes###################
+
+[oracle@mckcexa02np-nzm1e2 DMCKCI_mckcexa02np-nzm1e2]$ sh adautocfg.sh
+Enter the APPS user password:
+The log file for this session is located at: /u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/log/DMCKCI_mckcexa02np-nzm1e2/09102244/adconfig.log
+
+AutoConfig is configuring the Database environment...
+
+AutoConfig will consider the custom templates if present.
+        Using ORACLE_HOME location : /u02/app/oracle/product/19.0.0.0/dbhome_5
+
+Value of s_dbcset is AL32UTF8
+
+Character set is not present in the allowed list. Need to add orai18n.jar to the CLASSPATH.
+
+Library orai18n.jar exists.
+
+Value of s_dbcset is AL32UTF8
+
+Character set is not present in the allowed list. Need to add orai18n.jar to the CLASSPATH.
+
+Library orai18n.jar exists.
+        Classpath                   : :/u02/app/oracle/product/19.0.0.0/dbhome_5/jdbc/lib/ojdbc8.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/java/xmlparserv2.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/java:/u02/app/oracle/product/19.0.0.0/dbhome_5/jlib/netcfg.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/jlib/ldapjclnt19.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/jlib/orai18n.jar
+
+        Using Context file          : /u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/DMCKCI_mckcexa02np-nzm1e2.xml
+
+Context Value Management will now update the Context file
+
+        Updating Context file...COMPLETED
+
+        Attempting upload of Context file and templates to database...COMPLETED
+
+Updating rdbms version in Context file to db19
+Updating rdbms type in Context file to 64 bits
+Configuring templates from ORACLE_HOME ...
+
+AutoConfig completed with errors.
+[oracle@mckcexa02np-nzm1e2 DMCKCI_mckcexa02np-nzm1e2]$
+
+-------------------------
+[oracle@mckcexa02np-nzm1e1 appsutil]$ sh adautocfg.sh
+sh: adautocfg.sh: No such file or directory
+[oracle@mckcexa02np-nzm1e1 appsutil]$ cd scripts/DMCKCI_mckcexa02np-nzm1e1
+[oracle@mckcexa02np-nzm1e1 DMCKCI_mckcexa02np-nzm1e1]$ sh adautocfg.sh
+Enter the APPS user password:
+The log file for this session is located at: /u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/log/DMCKCI_mckcexa02np-nzm1e1/09102247/adconfig.log
+
+AutoConfig is configuring the Database environment...
+
+AutoConfig will consider the custom templates if present.
+        Using ORACLE_HOME location : /u02/app/oracle/product/19.0.0.0/dbhome_5
+
+Value of s_dbcset is AL32UTF8
+
+Character set is not present in the allowed list. Need to add orai18n.jar to the CLASSPATH.
+
+Library orai18n.jar exists.
+
+Value of s_dbcset is AL32UTF8
+
+Character set is not present in the allowed list. Need to add orai18n.jar to the CLASSPATH.
+
+Library orai18n.jar exists.
+        Classpath                   : :/u02/app/oracle/product/19.0.0.0/dbhome_5/jdbc/lib/ojdbc8.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/java/xmlparserv2.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/java:/u02/app/oracle/product/19.0.0.0/dbhome_5/jlib/netcfg.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/jlib/ldapjclnt19.jar:/u02/app/oracle/product/19.0.0.0/dbhome_5/jlib/orai18n.jar
+
+        Using Context file          : /u02/app/oracle/product/19.0.0.0/dbhome_5/appsutil/DMCKCI_mckcexa02np-nzm1e1.xml
+
+Context Value Management will now update the Context file
+
+        Updating Context file...COMPLETED
+
+        Attempting upload of Context file and templates to database...COMPLETED
+
+Updating rdbms version in Context file to db19
+Updating rdbms type in Context file to 64 bits
+Configuring templates from ORACLE_HOME ...
+
+AutoConfig completed successfully.
+[oracle@mckcexa02np-nzm1e1 DMCKCI_mckcexa02np-nzm1e1]$
+
+
+#########################AutoConfig logs from Both MT nodes###################
+
+[oracle@omcscabaomcvjf scripts]$ sh adautocfg.sh
+Enter the APPS user password:
+
+The log file for this session is located at: /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/admin/log/09102250/adconfig.log
+
+wlsDomainName: EBS_domain
+WLS Domain Name is VALID.
+AutoConfig is configuring the Applications environment...
+
+AutoConfig will consider the custom templates if present.
+        Using CONFIG_HOME location     : /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf
+        Classpath                   : /u01/install/APPS/fs2/FMW_Home/Oracle_EBS-app1/shared-libs/ebs-appsborg/WEB-INF/lib/ebsAppsborgManifest.jar:/u01/install/APPS/fs2/EBSapps/comn/java/classes
+
+        Using Context file          : /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabaomcvjf/appl/admin/DMCKCI_omcscabaomcvjf.xml
+
+Context Value Management will now update the Context file
+
+
+        Updating Context file...COMPLETED
+
+        Attempting upload of Context file and templates to database...COMPLETED
+
+Configuring templates from all of the product tops...
+        Configuring AD_TOP........COMPLETED
+        Configuring FND_TOP.......COMPLETED
+        Configuring ICX_TOP.......COMPLETED
+        Configuring MSC_TOP.......COMPLETED
+        Configuring IEO_TOP.......COMPLETED
+        Configuring BIS_TOP.......COMPLETED
+        Configuring CZ_TOP........COMPLETED
+        Configuring SHT_TOP.......COMPLETED
+        Configuring AMS_TOP.......COMPLETED
+        Configuring CCT_TOP.......COMPLETED
+        Configuring WSH_TOP.......COMPLETED
+        Configuring CLN_TOP.......COMPLETED
+        Configuring OKE_TOP.......COMPLETED
+        Configuring OKL_TOP.......COMPLETED
+        Configuring OKS_TOP.......COMPLETED
+        Configuring CSF_TOP.......COMPLETED
+        Configuring IBY_TOP.......COMPLETED
+        Configuring JTF_TOP.......COMPLETED
+        Configuring MWA_TOP.......COMPLETED
+        Configuring CN_TOP........COMPLETED
+        Configuring CSI_TOP.......COMPLETED
+        Configuring WIP_TOP.......COMPLETED
+        Configuring CSE_TOP.......COMPLETED
+        Configuring EAM_TOP.......COMPLETED
+        Configuring GMF_TOP.......COMPLETED
+        Configuring PON_TOP.......COMPLETED
+        Configuring FTE_TOP.......COMPLETED
+        Configuring ONT_TOP.......COMPLETED
+        Configuring AR_TOP........COMPLETED
+        Configuring AHL_TOP.......COMPLETED
+        Configuring IES_TOP.......COMPLETED
+        Configuring OZF_TOP.......COMPLETED
+        Configuring CSD_TOP.......COMPLETED
+        Configuring IGC_TOP.......COMPLETED
+
+AutoConfig completed successfully.
+[oracle@omcscabaomcvjf scripts]$
+
+--------------------
+[oracle@omcscabksoridy scripts]$ sh adautocfg.sh
+Enter the APPS user password:
+
+The log file for this session is located at: /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/admin/log/09102309/adconfig.log
+
+
+wlsDomainName: EBS_domain
+WLS Domain Name is VALID.
+AutoConfig is configuring the Applications environment...
+
+AutoConfig will consider the custom templates if present.
+        Using CONFIG_HOME location     : /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy
+        Classpath                   : /u01/install/APPS/fs2/FMW_Home/Oracle_EBS-app1/shared-libs/ebs-appsborg/WEB-INF/lib/ebsAppsborgManifest.jar:/u01/install/APPS/fs2/EBSapps/comn/java/classes
+
+        Using Context file          : /u01/install/APPS/fs2/inst/apps/DMCKCI_omcscabksoridy/appl/admin/DMCKCI_omcscabksoridy.xml
+
+Context Value Management will now update the Context file
+
+        Updating Context file...COMPLETED
+
+        Attempting upload of Context file and templates to database...COMPLETED
+
+Configuring templates from all of the product tops...
+        Configuring AD_TOP........COMPLETED
+        Configuring FND_TOP.......COMPLETED
+        Configuring ICX_TOP.......COMPLETED
+        Configuring MSC_TOP.......COMPLETED
+        Configuring IEO_TOP.......COMPLETED
+        Configuring BIS_TOP.......COMPLETED
+        Configuring CZ_TOP........COMPLETED
+        Configuring SHT_TOP.......COMPLETED
+        Configuring AMS_TOP.......COMPLETED
+        Configuring CCT_TOP.......COMPLETED
+        Configuring WSH_TOP.......COMPLETED
+        Configuring CLN_TOP.......COMPLETED
+        Configuring OKE_TOP.......COMPLETED
+        Configuring OKL_TOP.......COMPLETED
+        Configuring OKS_TOP.......COMPLETED
+        Configuring CSF_TOP.......COMPLETED
+        Configuring IBY_TOP.......COMPLETED
+        Configuring JTF_TOP.......COMPLETED
+        Configuring MWA_TOP.......COMPLETED
+        Configuring CN_TOP........COMPLETED
+        Configuring CSI_TOP.......COMPLETED
+        Configuring WIP_TOP.......COMPLETED
+        Configuring CSE_TOP.......COMPLETED
+        Configuring EAM_TOP.......COMPLETED
+        Configuring GMF_TOP.......COMPLETED
+        Configuring PON_TOP.......COMPLETED
+        Configuring FTE_TOP.......COMPLETED
+        Configuring ONT_TOP.......COMPLETED
+        Configuring AR_TOP........COMPLETED
+        Configuring AHL_TOP.......COMPLETED
+        Configuring IES_TOP.......COMPLETED
+        Configuring OZF_TOP.......COMPLETED
+        Configuring CSD_TOP.......COMPLETED
+        Configuring IGC_TOP.......COMPLETED
+
+AutoConfig completed successfully.
+[oracle@omcscabksoridy scripts]$
+
+---------
+[vmohsmckc002:oracle:]$ cp /tmp/DMCKCI.dbc_3-HFKU0RH .
+[vmohsmckc002:oracle:]$ pwd
+/dmck2o/admin/EBSDBC
+[vmohsmckc002:oracle:]$ ls -ltr DMCKCI.dbc_3-HFKU0RH
+-rwxr--r-x. 1 oracle oinstall 979 Sep 10 23:25 DMCKCI.dbc_3-HFKU0RH
+[vmohsmckc002:oracle:]$ mv DMCKCI.dbc_3-HFKU0RH DMCKCI_VMOHSMCKC002.dbc
+[vmohsmckc002:oracle:]$ ls -ltr DMCKCI_VMOHSMCKC002.dbc
+-rwxr--r-x. 1 oracle oinstall 979 Sep 10 23:25 DMCKCI_VMOHSMCKC002.dbc
+
+
+5. Bounce LSH  appplication service (Use ATOM):
+===============================================

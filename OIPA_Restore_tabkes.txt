@@ -1,0 +1,94 @@
+ACCP5_EXPDP
+/backup01/3-JA9YC93
+
+RFC3_J9U0NCN
+/backup01/RFC-J9U0NCN
+
+IMP_DUMP
+/backup01/3-J6561IB
+
+EXPIMP_DIR
+/backup01/3-J5598AP
+
+EXP_IMP
+/backup01/3-J6561IB/PROD_DUMP
+
+impdp system/password DIRECTORY=DATA_PUMP_DIR DUMPFILE=export.dmp \
+TABLES=HR.EMP \
+REMAP_SCHEMA=HR:TEST \
+REMAP_TABLE=HR.EMP:EMP_RESTORED
+
+[oracle@a20dbor300orl7x1 ~]$ cd /backup01/3-J6561IB/PROD_DUMP
+[oracle@a20dbor300orl7x1 PROD_DUMP]$ ls -ltr
+total 109271152
+-rw-r--r-- 1 oracle oinstall 21474836480 Aug 12 06:03 exp_OIPA_PRD_05.dmp
+-rw-r--r-- 1 oracle oinstall  8240005120 Aug 12 06:05 exp_OIPA_PRD_09.dmp
+-rw-r--r-- 1 oracle oinstall 21474836480 Aug 12 06:08 exp_OIPA_PRD_06.dmp
+-rw-r--r-- 1 oracle oinstall  9801895936 Aug 12 06:09 exp_OIPA_PRD_08.dmp
+-rw-r--r-- 1 oracle oinstall 21474836480 Aug 12 06:11 exp_OIPA_PRD_04.dmp
+-rw-r--r-- 1 oracle oinstall  9996320768 Aug 12 06:12 exp_OIPA_PRD_07.dmp
+-rw-r--r-- 1 oracle oinstall  1905025024 Aug 12 06:12 exp_OIPA_PRD_03.dmp
+-rw-r--r-- 1 oracle oinstall 15688613888 Aug 12 06:14 exp_OIPA_PRD_01.dmp
+-rw-r--r-- 1 oracle oinstall  1831456768 Aug 12 06:14 exp_OIPA_PRD_02.dmp
+
+[oracle@a20dbor300orl7x1 PROD_DUMP]$ cat imp_oipa.par
+userid=system/"ZL-V_EyJtZ2UQt4"@OIPA
+remap_schema=OIPA_PRD:OIPA_ACCP_5
+remap_tablespace=IADATA:IAACCP_5
+directory=EXP_IMP
+dumpfile=exp_OIPA_PRD_%U.dmp
+logfile=impOIPA_PRD.log
+exclude=OBJECT_GRANT,STATISTICS
+
+[oracle@a20dbor300orl7x1 PROD_DUMP]$ cat imp_oipa_table.par
+userid=system/"ZL-V_EyJtZ2UQt4"@OIPA
+remap_schema=OIPA_PRD:OIPA_ACCPPRODANON
+remap_tablespace=IADATA:OIPA_ACCPPRODANTBS
+directory=EXP_IMP
+dumpfile=exp_OIPA_PRD_%U.dmp
+logfile=impOIPA_PRD_TABLE_RESTORE_2.log
+exclude=OBJECT_GRANT,STATISTICS
+TABLES=OIPA_PRD.ASROLEFIELD,OIPA_PRD.ASROLE
+REMAP_TABLE=OIPA_PRD.ASROLEFIELD:ASROLEFIELD_RESTORED
+REMAP_TABLE=OIPA_PRD.ASROLE:ASROLE_RESTORED
+
+Refresh schema
+**********************
+userid=system/"ZL-V_EyJtZ2UQt4"@OIPA
+remap_schema=OIPA_PRD:OIPA_ACCP_5
+remap_tablespace=IADATA:IAACCP_5
+directory=EXP_IMP
+dumpfile=exp_OIPA_PRD_%U.dmp
+logfile=impOIPA_PRD.log
+exclude=OBJECT_GRANT,STATISTICS
+
+Restore table_name
+************************
+userid=system/"ZL-V_EyJtZ2UQt4"@OIPA
+TABLES=OIPA_PRD.ASSEGMENTFIELD
+remap_schema=OIPA_PRD:OIPA_ACCPPRODANON
+remap_tablespace=IADATA:OIPA_ACCPPRODANTBS
+REMAP_TABLE=OIPA_PRD.ASSEGMENTFIELD:ASSEGMENTFIELD_RESTORED
+directory=EXP_IMP
+dumpfile=exp_OIPA_PRD_%U.dmp
+logfile=impOIPA_PRD.log
+exclude=OBJECT_GRANT,STATISTICS
+
+
+SQL> select default_tablespace from dba_users where username='OIPA_ACCPPRODANON';
+
+DEFAULT_TABLESPACE
+------------------------------
+OIPA_ACCPPRODANTBS
+
+SQL> col OWNER for a20
+SQL> col TABLE_NAME for a30
+SQL> select owner, table_name from dba_tables where table_name like '%ASSEGMENTFIELD%';
+
+
+SQL> GRANT SELECT ON "OIPA_ACCPPRODANON"."ASSEGMENTFIELD_RESTORED" TO ABHIJIT_HARI_ERUSALAGANDI,SARAS_OJHA;
+SQL> GRANT SELECT ON "OIPA_ACCPPRODANON"."ASROLEFIELD_RESTORED" TO ABHIJIT_MONDAL,SANKAR_SRIDHAR,JANANI_E_ESWARAN,HARI_ERUSALAGANDI,SARAS_OJHA;
+SQL>GRANT SELECT ON "OIPA_ACCPPRODANON"."ASROLE_RESTORED" TO ABHIJIT_MONDAL,SANKAR_SRIDHAR,JANANI_E_ESWARAN,HARI_ERUSALAGANDI,SARAS_OJHA;
+
+
+

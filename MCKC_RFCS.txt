@@ -1,0 +1,92 @@
+RFC 3-H8JHNOK (To create a new user "badcsftp" in SFTP Test) ===> Draft plan added based on today's troubleshooting. Waiting for few details from Customer.
+RFC 3-H8JHNOG: Renaming the MFTOCISVCUSER in SFTP to mftsftp – Test  ===>  Action Plan updated, changes need to be done if any Customer update
+
+RFC 3-H7HS269: Renaming the MFTOCISVCUSER in SFTP to mftsftp
+RFC 3-H7HS26E: To create a new user "badcsftp" in SFTP DEV (edited) 
+
+
+
+RFC 3-H8T5M22: Renaming the MFTOCISVCUSER in SFTP to mftsftp - PROD Pending action plan update ---> DONE
+RFC 3-H8T5M1Y: To create a new user "badcsftp" in SFTP PRODPending action plan update --> DOME
+
+3-H9AQAR7: Restore tables prior to maintenance – Prod  Not planned to be implemented, but we need the steps , either her or in the SR  3-37567522501.
+
+
+DESJ
+======
+RFC 3-H9AFX11 (SIT 2 Preparation - Take a GRP on all product Processors DBs) (edited) 
+
+
+
+Roshini
+===========
+RFC 3-H9BSITO: Enable audit for DELETE on REVIEWADMIN schema tables - Prod We don’t see any slots for the next week. Approval notes added, please schedule this for Thursday.
+
+RFC 3-H9BP2QI: Enable audit for DELETE on REVIEWADMIN schema tables - TEST We don’t see any slots for the next week. Approval notes added, please schedule this tomorrow
+scheduled 1pm - 3pm EST
+
+RFC 3-H9BSITO: Enable audit for DELETE on REVIEWADMIN schema tables – DEV  Action plan is wrong, please correct this.
+
+
+RFC 3-H9ARIMN Backup schema creation for MK7902014UIDBK PROD Pending action plan update --> DONE
+RFC 3-H9ARIMW Backup schema creation for MK7902014UATUIDBK UAT Pending action plan update --> DONE
+RFC 3-H8T5M22: Renaming the MFTOCISVCUSER in SFTP to mftsftp - PROD Pending action plan update ---> DONE
+RFC 3-H8T5M1Y: To create a new user "badcsftp" in SFTP PRODPending action plan update --> DOME
+
+
+SR 3-37253578450 : it is the same steps like we have to unzip Jdk file p18143322_1800_Linux-x86-64.zip as restart
+SR 3-37567369311 : Trace SQL session in SMCK4O DB  Need SQL tuning advisor run for the SQL
+3-37477224301 - APPS user privileges pre-requisite missed post APR'24 CPU patching
+3-H1FMQLJ        Cloud Advisor: Re-size the load balancer shape
+
+Audit enablement:
+RFC 3-H9BSITO: Enable audit for DELETE on REVIEWADMIN schema tables - Prod We don’t see any slots for the next week.
+RFC 3-H9BSITO: Enable audit for DELETE on REVIEWADMIN schema tables – DEV  Action plan is wrong, please correct this. Approval notes added, please schedule this for Thursday.
+RFC 3-H9BP2QI: Enable audit for DELETE on REVIEWADMIN schema tables - TEST--> Scheduled please review
+RFC 3-H9ARIMN Backup schema creation for MK7902014UIDBK PROD --> AP Updated please review
+RFC 3-H9ARIMW Backup schema creation for MK7902014UATUIDBK UAT --> AP Updated please review
+
+RFC 3-H8T5M22: Renaming the MFTOCISVCUSER in SFTP to mftsftp - PROD --> AP Updated please review
+RFC 3-H8T5M1Y: To create a new user "badcsftp" in SFTP PROD --> AP Updated please review
+
+3-H9AQAR7: Restore tables prior to maintenance – Prod  Not planned to be implemented, but we need the steps , either her or in the SR  3-37567522501.
+
+RFC 3-H9AF8Z7: RFC to run the RequeueHighDiscrepanciesLimited Pending Accenture review
+
+apps / Password: kN_s585sv7_3NJUc
+apps_user.sql
+
+PMCKCI
+
+select to_char(SYSTIMESTAMP,'YYYY-MM-DD HH:MI:SS') from dual;
+
+SELECT count(*) FROM REVIEWADMIN.OBJECTCATALOG;
+SELECT count(*) FROM REVIEWADMIN.OBJECTUSERGROUP;
+SELECT count(*) FROM REVIEWADMIN.REVIEWPRIVILEGES;
+
+SELECT count(*) FROM DBA_TABLES WHERE OWNER='REVIEWADMIN';
+
+dde;
+
+
+show user
+
+apps / Password: kN_s585sv7_3NJUc
+apps_user.sql
+PMCKCI
+
+. LSHPRD.env
+show pdbs
+alter session set container=PMCKCI;
+
+sqlplus apps/"kN_s585sv7_3NJUc"@PMCKCI @lly_create_tab.sql MCDOUGALDD_3745
+
+sqlplus apps/"kN_s585sv7_3NJUc"@PMCKCI @mk_dmw_xtract.sql 1559730584 /home/oracle/dmw_mdata_xtract_util MCDOUGALDD_3745 "kN_s585sv7_3NJUc" RM2 '$LIFECYCLE$DEV'
+
+[oracle@mckcexa03pr-h45wk1 dmw_mdata_xtract_util]$ hostname -f;pwd
+mckcexa03pr-h45wk1.netatukbe.vcnoanaq.oraclevcn.com
+/home/oracle/dmw_mdata_xtract_util
+[oracle@mckcexa03pr-h45wk1 dmw_mdata_xtract_util]$
+
+1-Aug-2024 DMW Metadata Extraction Commands: 
+sqlplus apps/"kN_s585sv7_3NJUc"@PMCKCI @mk_dmw_xtract.sql 1559730584 /home/oracle/dmw_mdata_xtract_util MCDOUGALDD_3745 "kN_s585sv7_3NJUc" RM3 '$LIFECYCLE$DEV' > mk_dmw_xtract_1559730584_RM3.log

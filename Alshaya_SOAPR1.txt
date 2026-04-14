@@ -1,0 +1,52 @@
+ALYASOAPR1
+####################
+
+EM URL
+setup tunneling:
+ssh sbiboze@130.61.232.163 -D 8085
+
+EM URL
+https://192.9.118.11:7002/em
+
+weblogic / Password: ApPsN_jK_NP77
+
+############################################################
+Architecture details : 
+
+=============
+
+
+NON RFC1918 instance : ALYASOAPR1
+
+
+Connect to the VMs directly via Putty on the OCNA network using the public IPs/Public Hostnames: 
+
+DB : 
+
+===
+
+alyaexa03pra-xcobb1-pub.opc.oracleoutsourcing.com	Public IP : 130.162.61.49	Private IP : 192.9.116.113 
+
+alyaexa03pra-xcobb2-pub.opc.oracleoutsourcing.com 	Public IP : 141.144.255.25	Private IP : 192.9.116.61
+
+alyaexa03pra-xcobb3-pub.opc.oracleoutsourcing.com	Public IP : 130.162.45.193	Private IP : 192.9.116.58  
+
+
+MT : 
+
+===
+
+alyasoapr1-soa-0-pub.opc.oracleoutsourcing.com		Public IP :  130.61.232.163      Private IP :  192.9.118.11   --> Admin Host 
+
+alyasoapr1-soa-1-pub.opc.oracleoutsourcing.com		Public IP :  132.226.195.119     Private IP :  192.9.118.43
+
+alyasoapr1-soa-2-pub.opc.oracleoutsourcing.com		Public IP :  130.61.215.83       Private IP :  192.9.118.17
+
+alyasoapr1-soa-3-pub.opc.oracleoutsourcing.com		Public IP :  130.61.227.182      Private IP :  192.9.118.41
+
+alyasoapr1-soa-4-pub.opc.oracleoutsourcing.com		Public IP :  130.61.49.172       Private IP :  192.9.118.5
+
+alyasoapr1-soa-5-pub.opc.oracleoutsourcing.com		Public IP :  130.61.26.124       Private IP :  192.9.118.25
+
+
+

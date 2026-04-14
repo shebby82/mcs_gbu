@@ -1,0 +1,10 @@
+
+
+curl -v -X PUT -u 'backup:i96a.I}}CgL5IcuZg8q1' --upload-file 26_OCT_22_14.5.0.3.0_HS_HOTFIX_7.zip https://swiftobjectstorage.uk-london-1.oraclecloud.com/v1/lruyllcow1uf/backup_interface/SIT/26_OCT_22_14.5.0.3.0_HS_HOTFIX_7.zip
+
+curl  -X GET -u 'backup:i96a.I}}CgL5IcuZg8q1' https://swiftobjectstorage.uk-london-1.oraclecloud.com/v1/lruyllcow1uf/backup_interface/SIT/26_OCT_22_14.5.0.3.0_HS_HOTFIX_7.zip -o 26_OCT_22_14.5.0.3.0_HS_HOTFIX_7.zip
+
+first zip/tar the directory like ==> zip -r <filename>.zip <filename>
+for Tar==> tar cvf <filename>.tar <filename>
+then use first curl to upload
+and in prod under target dir download and unzip/untar

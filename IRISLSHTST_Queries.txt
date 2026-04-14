@@ -1,0 +1,38 @@
+select * from global_name;
+--'PLSHTST.NETYVMDVV.VCNKHYCD.ORACLEVCN.COM'
+
+select * from cdr_namings where obj_id in (2251, 3228, 3802, 354);
+
+select 
+distinct
+src_dm_obj_id,
+dme_df_model_reuse.getObjectPath(company_id, src_dm_obj_id) src_dm,
+dme_df_model_reuse.getObjectPath(company_id, trg_dm_obj_id) tgt_dm,
+trg_dm_obj_id
+--,
+--dme_df_model_reuse.getObjectPath(company_id, src_tab_obj_id) src_tab,
+--dme_df_model_reuse.getObjectPath(company_id, trg_tab_obj_id) tgt_tab,
+--a.* 
+from dme_context_map a
+where study_id = 2251
+--and src_dm_obj_id = 12908
+and src_dm_obj_id = trg_dm_obj_id
+;
+
+select * from dba_hist_sqltext where upper(sql_text) like '%TRG_DM_OBJ_ID%';
+
+select * from dba_hist_sqltext;
+
+SELECT DISTINCT
+    trg_dm_obj_id AS dm_obj_id
+FROM
+    dme_context_map
+WHERE
+        company_id = 3802
+    AND study_id = 2251
+    AND lifecycle_rc = '$LIFECYCLE$DEV'
+    AND preferred_route_rc = '$YESNO$YES'
+START WITH
+    src_dm_obj_id = 12908
+CONNECT BY
+    PRIOR trg_dm_obj_id = src_dm_obj_id;

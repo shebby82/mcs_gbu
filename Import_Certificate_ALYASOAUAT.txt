@@ -1,0 +1,53 @@
+keytool password is "changeit"
+
+
+############# Steps ##################
+[oracle@omcscbbmzwyung security]$ whereis keytool
+keytool: /usr/bin/keytool /usr/share/man/man1/keytool.1.gz
+
+ls /tmp/crt/star_qa_alshaya_com.crt
+
+cd /u01/jdk1.8.0_401/jre/lib/security/
+keytool -v -list -keystore cacerts | grep alshaya
+keytool -v -list -keystore cacerts -alias qa.alshaya.com
+keytool -v -list -keystore cacerts -alias alshaya.com2023
+
+Backup keystore
+cp /u01/jdk1.8.0_401/jre/lib/security/cacerts /u01/jdk1.8.0_401/jre/lib/security/cacerts_3-GSIS4FH
+
+Import Certificate
+keytool -import -trustcacerts -alias alshaya.com_2024 -file
+keytool -import -trustcacerts -alias alshaya.com_2024 -file /tmp/crt/star_qa_alshaya_com.crt -keystore /u01/jdk1.8.0401/jre/lib/security/cacerts
+ 
+
+########### Check Cert Status ##################
+
+[oracle@omcscbbmzwyung security]$ keytool -v -list -keystore cacerts |grep alshaya
+Enter keystore password:  changeit
+Alias name: 2023.qa.alshaya
+Owner: CN=*.qa.alshaya.com, O=M.H. Alshaya Co. WLL, L=Kuwait City, C=KW
+  DNSName: *.qa.alshaya.com
+  DNSName: qa.alshaya.com
+Alias name: alshaya.com2023
+  DNSName: *.alshaya.com
+  DNSName: www.preprod.alshaya.com
+Alias name: alshaya.com_2024
+Owner: CN=*.qa.alshaya.com, O=M.H. Alshaya Co. WLL, L=Kuwait City, C=KW
+  DNSName: *.qa.alshaya.com
+  DNSName: qa.alshaya.com
+Alias name: comsuat.carrier.alshaya
+Owner: CN=comsuat.carrier.alshaya.com, O=M.H. Alshaya Co. WLL, L=Kuwait City, C=KW
+  DNSName: comsuat.carrier.alshaya.com
+Owner: CN=mft.uat.alshaya.com, O=M.H. ALSHAYA CO. WLL, L=Kuwait City, C=KW
+  DNSName: mft.uat.alshaya.com
+Owner: CN=app01-qa-ph02.alshaya.com, OU=app01-qa-ph02Node01Cell, OU=app01-qa-ph02Node01, O=IBM, C=US
+Issuer: CN=app01-qa-ph02.alshaya.com, OU=Root Certificate, OU=app01-qa-ph02Node01Cell, OU=app01-qa-ph02Node01, O=IBM, C=US
+  DNSName: aeo.uat-pimsfactory.alshayauat.com
+Owner: CN=*.qa.alshaya.com, O=MOHAMAD HUMOUD ALSHAYA CO. W.L.L., L=Kuwait City, C=KW
+  DNSName: *.qa.alshaya.com
+Owner: CN=ksadeveinvoice.alshaya.com, O=M.H. Alshaya Co. WLL, L=Kuwait City, C=KW
+  DNSName: ksadeveinvoice.alshaya.com
+Owner: CN=alshayasoapritest2.opc.oracleoutsourcing.com, O=Oracle Corporation, L=Redwood City, ST=California, C=US
+  DNSName: alshayasoapritest2.opc.oracleoutsourcing.com
+Owner: CN=alshayasoapritest2.opc.oracleoutsourcing.com, O=Oracle Corporation, L=Redwood City, ST=California, C=US
+  DNSName: alshayasoapritest2.opc.oracleoutsourcing.com

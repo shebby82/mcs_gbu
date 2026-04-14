@@ -1,0 +1,277 @@
+weblogic / Prd_98761
+DESJDBA/DtqYptDHlmbv4_EdcXsw
+OMCSADMIN/Desjadmin@789
+
+#Instance details
+Tenancy : aucdesj01
+Console : https://console.ca-montreal-1.oraclecloud.com
+Jump Server : 168.138.64.39
+LBaaS URL:ofsaa-oci.desjardins.com
+##Database
+10.222.34.148 (desjexa05pra-ydtnz1.netfmfunp.vcnwfomt.oraclevcn.com
+10.222.34.153 (desjexa05pra-ydtnz2.netfmfunp.vcnwfomt.oraclevcn.com
+10.222.34.145 (desjexa05pra-ydtnz3.netfmfunp.vcnwfomt.oraclevcn.com
+10.222.34.146 (desjexa05pra-ydtnz4.netfmfunp.vcnwfomt.oraclevcn.com
+#WLS+OHS
+YUL-AD1-DESJ-DESJFAAPRD-PVTMT001 |10.222.35.201|desjfaaprdapp01.netxmhlgj.vcnwfomt.oraclevcn.com
+YUL-AD1-DESJ-DESJFAAPRD-PVTMT002 |10.222.35.31|desjfaaprdapp02.netxmhlgj.vcnwfomt.oraclevcn.com
+##ODI
+YUL-AD1-DESJ-DESJFAAPRD-PVTMT003 |10.222.35.19 |desjfaaprdapp03.netxmhlgj.vcnwfomt.oraclevcn.com
+YUL-AD1-DESJ-DESJFAAPRD-PVTMT004 |10.222.35.35 |desjfaaprdapp04.netxmhlgj.vcnwfomt.oraclevcn.com
+#OFSAA
+YUL-AD1-DESJ-DESJFAAPRD-PVTMT005 |10.222.35.239|desjfaaprdapp05.netxmhlgj.vcnwfomt.oraclevcn.com
+YUL-AD1-DESJ-DESJFAAPRD-PVTMT006 |10.222.35.104|desjfaaprdapp06.netxmhlgj.vcnwfomt.oraclevcn.com
+LBAAS: YUL-AD1-DESJ-DESJFAAPRD-PVTLBAAS001|10.222.35.67 |10-100Mbps
+########Start Instructions
+##Start DB
+connect to DB node 10.222.34.148
+pbrun cit-dba -u oracle
+ . ./FAAPRD.env
+srvctl status database -d FAAPRD_qg8_yul
+srvctl start database -d FAAPRD_qg8_yul
+srvctl status database -d FAAPRD_qg8_yul
+###Start MT
+2)Start ODI agent
+@10.222.35.19/10.222.35.35
+On Node1 and Node2:
+cd /u01/ofsaa/local/user_projects/domains/odi_domain/bin
+nohup ./startNodeManager.sh &
+on node1:
+nohup ./agent.sh -NAME=OracleDIAgent1 >> Agent.out &
+on node2:
+nohup ./agent.sh -NAME=OracleDIAgent2 >> Agent.out &
+3)Start OFSAA App & Web Services (in sequence)
+=========
+Note:
+1. CHECK WITH "ps fx" and ensure all OFSAA services are already down before proceeding with start
+2. Check nohup.out file for each process
+Connect to 10.222.35.239
+cd $FIC_APP_HOME/common/FICServer/bin/
+nohup ./startofsaai.sh &
+
+4)Connect to 10.222.35.201
+cd /u01/ofsaa/shared/user_projects/domains/ofsaa_domain/bin
+nohup ./startWebLogic.sh >Admin.out &
+Start Node managed at 10.222.35.201/10.222.35.31
+cd /u01/ofsaa/local/user_projects/domains/ofsaa_domain/bin
+nohup ./startNodeManager.sh > NM.out &
+Start managed server
+http://10.222.35.201:3021/console >>Start Managed server
+
+5) ##Start OHS @10.222.35.201/10.222.35.31
+cd /u01/ofsaa/local/user_projects/domains/ohs_domain/bin
+nohup ./startNodeManager.sh > NM.out &
+./startComponent.sh `hostname`
+
+6)Start remaining OFSAA services @10.222.35.239
+cd $FIC_APP_HOME/icc/bin/
+nohup ./iccserver.sh &
+cd $FIC_DB_HOME/bin/
+nohup ./agentstartup.sh &
+cd $FIC_DB_HOME/bin/
+nohup ./StartDIHWS.sh &
+NOTE: MAKE SURE TO CHECK ALL THE FOLLOWING SERVICES ARE AVAILABLE
+ps -ef|grep DIHService
+ps -ef|grep ./router
+ps -ef|grep ./am
+ps -ef|grep ./messageserver
+ps -ef|grep ICCServer
+ps -ef|grep com.iflex.fic.ficserver.FICServer
+ps -ef|grep startofsaai.sh
+Note: Make sure you verify all the MT hosts with "ps fx" command to double check that all MT services are running
+
+##########Stop
+1) Stop OFSAA :10.222.35.239
+cd $FIC_DB_HOME/bin/
+./StopDIHWS.sh
+cd $FIC_DB_HOME/bin/
+./agentshutdown.sh
+cd $FIC_APP_HOME/icc/bin/
+./iccservershutdown.sh
+
+2)connect to console http://10.222.35.201:3021/console and stop all managed and Admin
+
+3)Stop Node managed at 10.222.35.201/10.222.35.31
+cd /u01/ofsaa/local/user_projects/domains/ofsaa_domain/bin
+./stopNodeManager.sh
+
+4)Stop OHS @10.222.35.201/10.222.35.31
+cd /u01/ofsaa/local/user_projects/domains/ohs_domain/bin
+./stopComponent.sh `hostname`
+./stopNodeManager.sh
+
+5) Connect to 10.222.35.239
+cd $FIC_APP_HOME/common/FICServer/bin/
+./stopofsaai.sh
+NOTE:
+1. WAIT FOR 2 MINS AND CHECK ALL THE SERVICES ARE DOWN
+2. Step 5 "ofsaai" SERVICES SOMETIMES DONT COME DOWN, USE KILL -9 <PID> TO KILL
+ps ux
+ps -ef|grep DIHService
+ps -ef|grep ./router
+ps -ef|grep ./am
+ps -ef|grep ./messageserver
+ps -ef|grep ICCServer
+ps -ef|grep com.iflex.fic.ficserver.FICServer
+ps -ef|grep startofsaai.sh
+
+6)Stop ODI agent
+@10.222.35.19/10.222.35.35
+On Node1 :
+cd /u01/ofsaa/local/user_projects/domains/odi_domain/bin
+./agentstop.sh -NAME=OracleDIAgent1
+On Node2 :
+cd /u01/ofsaa/local/user_projects/domains/odi_domain/bin
+./agentstop.sh -NAME=OracleDIAgent2
+Only on node1 and Node2:
+cd /u01/ofsaa/local/user_projects/domains/odi_domain/bin
+./stopNodeManager.sh
+
+Note: Make sure you verify all the MT hosts with "ps fx" command to double check that all MT services are shutdown
+
+7)Stop DB)
+connect to DB node 10.222.34.148 pbrun cit-dba -u oracle
+ . ./FAAPRD.env
+srvctl status database -d FAAPRD_qg8_yul
+srvctl stop database -d FAAPRD_qg8_yul
+srvctl status database -d FAAPRD_qg8_yul
+
+
+**************************************************************************
+$ screen -L -S L25_11
+         disable_constraint.sql executed successfully
+      Ended at:   2025/11/21-12:55:48
+      Duration:   0h 2m 30s
+      Started at: 2025/11/21-12:55:48
+      truncating ATOMIC.FCT_DESJ_INVESTMENTS_SUMMARY (8210495 rows)
+      ATOMIC.FCT_DESJ_INVESTMENTS_SUMMARY truncated successfully
+      truncating ATOMIC.STG_INVESTMENTS (28233655 rows)
+      ATOMIC.STG_INVESTMENTS truncated successfully
+      truncating ATOMIC.STG_DESJ_INSURANCE_FIN_INST (572849 rows)
+      ATOMIC.STG_DESJ_INSURANCE_FIN_INST truncated successfully
+      truncating ATOMIC.FCT_DESJ_INSURANCE_FIN_INST (66978 rows)
+      ATOMIC.FCT_DESJ_INSURANCE_FIN_INST truncated successfully
+      truncating ATOMIC.DESJ_FCDQ_RCD_SHARED_LOANS (52922 rows)
+      ATOMIC.DESJ_FCDQ_RCD_SHARED_LOANS truncated successfully
+      Ended at:   2025/11/21-12:56:17
+      Duration:   0h 0m 29s
+
+DataModel transfert files
+--------------------------------------------------------------------------------
+      Started at: 2025/11/21-12:56:17
+      Copying DataModel erwin files:
+      Copying: ../DatamodelErwin/ATOMIC_250910_V92C.xml
+      To:      /u01/ofsaa/shared/ftpshare/OFSAAINFO/erwin/erwinXML
+      -rwxr-x---. 1 oracle oinstall 1.7G Nov 21 12:56 /u01/ofsaa/shared/ftpshare/OFSAAINFO/erwin/erwinXML/ATOMIC_250910_V92C.xml
+      Ended at:   2025/11/21-12:56:29
+      Duration:   0h 0m 12s
+
+Database Scripts
+--------------------------------------------------------------------------------
+      Started at: 2025/11/21-12:56:29
+      Success DISABLE_CONSTRAINTS_FK_TABLES_25_11.sql exist
+      Success set_grants.sql exist
+
+
+[oracle@desjfaaprdapp05 DatamodelScripts]$ sqlplus desjdba@PFAAPRD
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Fri Nov 21 12:44:34 2025
+Version 19.28.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+Enter password:
+Last Successful login time: Fri Nov 21 2025 12:40:55 -05:00
+
+Connected to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.28.0.0.0
+
+SQL> show user
+USER is "DESJDBA"
+SQL> !pwd
+/interface/i_desj/desjfaaprd/src/desjpatch/3-JLB63YX/DatamodelScripts
+
+SQL> !ls -ltr
+total 56
+-rwxrwx---. 1 i_desj i_desj     0 Nov 17 07:35 accept_dm_x
+-rwxrwx---. 1 i_desj i_desj 27453 Nov 17 07:35 combo_dm.sh
+-rw-r--r--. 1 oracle i_desj  1632 Nov 21 12:41 combo_dm_20251121-123842.log
+-rw-r--r--. 1 oracle i_desj  2504 Nov 21 12:41 screenlog.0
+-rwxrwx---. 1 i_desj i_desj  1694 Nov 21 12:46 ODI_DIH_BACKUP.sql
+
+SQL> @ODI_DIH_BACKUP.sql
+SQL>
+SQL>
+
+[oracle@desjfaaprdapp05 ~]$ screen -ls
+There is a screen on:
+        39192.L25_11    (Attached)
+1 Socket in /var/run/screen/S-oracle.
+
+[oracle@desjfaaprdapp05 ~]$ screen -L -S L25_11_UNPUB
+[oracle@desjfaaprdapp05 ~]$
+[oracle@desjfaaprdapp05 ~]$ screen -ls
+There are screens on:
+        11763.L25_11_UNPUB      (Attached)
+        39192.L25_11    (Attached)
+2 Sockets in /var/run/screen/S-oracle.
+
+[oracle@desjfaaprdapp05 ~]$ cd $FIC_HOME/ficdb/bin
+[oracle@desjfaaprdapp05 bin]$ ./publishutils.sh U
+
+>>>>>> Primary OFSAA server is desjfaaprdapp05.netxmhlgj.vcnwfomt.oraclevcn.com <<<<<<
+>>>>>> Passive OFSAA server is desjfaaprdapp06.netxmhlgj.vcnwfomt.oraclevcn.com <<<<<<
+
+FIC_HOME:/u01/ofsaa/shared/ofsaa8/
+Log configuration file path -> /u01/ofsaa/shared/ofsaa8/conf/DIHLog4j.xml
+Verifying user...
+Enter User ID:OMCSADMIN
+Enter Password:
+User verfied successfully...
+Port number for Webservice [10010]
+
+
+
+Monitor TEMP tablespace
+***************************
+
+SELECT A.tablespace_name tablespace, D.mb_total,
+SUM (A.used_blocks * D.block_size) / 1024 / 1024 mb_used,
+D.mb_total - SUM (A.used_blocks * D.block_size) / 1024 / 1024 mb_free
+FROM v$sort_segment A,
+(SELECT B.name, C.block_size, SUM (C.bytes) / 1024 / 1024 mb_total
+FROM v$tablespace B, v$tempfile C
+WHERE B.ts#= C.ts#
+GROUP BY B.name, C.block_size
+) D
+WHERE A.tablespace_name = D.name
+GROUP by A.tablespace_name, D.mb_total;
+
+
+XFR TO APAC
+**************
+Please monitor RFC 3-JLB63YX. The Combo migration is currently running on screen L25_11; kindly update the RFC with the progress.
+You can attach to the session using:
+screen -r 39192.L25_11
+
+Also, please monitor the temporary tablespace using the script provided below.”
+
+SELECT A.tablespace_name tablespace, D.mb_total,
+SUM (A.used_blocks * D.block_size) / 1024 / 1024 mb_used,
+D.mb_total - SUM (A.used_blocks * D.block_size) / 1024 / 1024 mb_free
+FROM v$sort_segment A,
+(SELECT B.name, C.block_size, SUM (C.bytes) / 1024 / 1024 mb_total
+FROM v$tablespace B, v$tempfile C
+WHERE B.ts#= C.ts#
+GROUP BY B.name, C.block_size
+) D
+WHERE A.tablespace_name = D.name
+GROUP by A.tablespace_name, D.mb_total;
+
+If any errors occur, please contact German at 1-866-866-7000.
+
+
+
+
+

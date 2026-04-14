@@ -1,0 +1,64 @@
+Database  HC:
+******************
+
+SQL> SELECT TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') from dual;
+
+TO_CHAR(SYSDATE,'YY
+-------------------
+2025-08-29 13:05:24
+
+SQL> select  name, open_mode, database_role  from gv$database;
+
+NAME      OPEN_MODE            DATABASE_ROLE
+--------- -------------------- ----------------
+CDB       READ WRITE           PRIMARY
+CDB       READ WRITE           PRIMARY
+
+SQL> select instance_name, to_char(startup_time,'dd-mm-yyyyhh24:mi:ss'),STATUS,DATABASE_STATUS,host_name  from gv$instance;
+
+INSTANCE_NAME    TO_CHAR(STARTUP_TI STATUS       DATABASE_STATUS   HOST_NAME
+---------------- ------------------ ------------ ----------------- ----------------------------------------------------------------
+cdb1             24-06-202505:47:03 OPEN         ACTIVE            a20dbor300orl7x1
+cdb2             24-06-202505:52:53 OPEN         ACTIVE            a20dbor300orl7x2
+
+SQL> alter system archive log current;
+
+System altered.
+
+SQL> select name,open_mode from gv$pdbs;
+
+NAME                                                                                                                             OPEN_MODE
+-------------------------------------------------------------------------------------------------------------------------------- ----------
+PDB$SEED                                                                                                                         READ ONLY
+OIPA                                                                                                                             READ WRITE
+FIXOIPA                                                                                                                          READ WRITE
+PDB$SEED                                                                                                                         READ ONLY
+OIPA                                                                                                                             READ WRITE
+FIXOIPA                                                                                                                          READ WRITE
+
+6 rows selected.
+
+
+
+No blocking sessions:
+
+SELECT substr(DECODE(request,0,'Holder: ','Waiter: ')||sid,1,16) sess,
+             id1, id2, lmode, request, type, inst_id
+              FROM GV$LOCK
+           WHERESQL>  (id1, id2, type) IN
+              (SELECT id1, id2, type FROM GV$LOCK WHERE request>0)
+             ORDER BY id1, request;SQL> SQL>   2    3    4    5    6
+
+no rows selected
+
+SQL> /
+
+no rows selected
+
+SQL> /
+
+no rows selected
+
+SQL> /
+
+no rows selected 
